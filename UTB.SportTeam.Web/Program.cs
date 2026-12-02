@@ -18,9 +18,13 @@ if (serverVersion == null)
 }
 builder.Services.AddDbContext<SportTeamDbContext>(optionsBuilder => optionsBuilder.UseMySql(connectionString, serverVersion));
 
-// Generický Repository přijímá obecný DbContext -> předáme mu náš SportTeamDbContext
-builder.Services.AddScoped<DbContext>(sp => sp.GetRequiredService<SportTeamDbContext>());
-builder.Services.AddScoped(typeof(IRepository<,>), typeof(Repository<,>));
+// Registrace repozitářů
+builder.Services.AddScoped<ITeamRepository, TeamRepository>();
+builder.Services.AddScoped<IPlayerRepository, PlayerRepository>();
+builder.Services.AddScoped<ITrainingRepository, TrainingRepository>();
+builder.Services.AddScoped<IMatchRepository, MatchRepository>();
+builder.Services.AddScoped<ITrainingAttendanceRepository, TrainingAttendanceRepository>();
+builder.Services.AddScoped<IPlayerMatchStatRepository, PlayerMatchStatRepository>();
 
 var app = builder.Build();
 

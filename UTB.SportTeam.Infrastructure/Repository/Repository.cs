@@ -11,8 +11,8 @@ namespace UTB.SportTeam.Infrastructure.Repository
     /// </summary>
     public class Repository<T, TKey> : IRepository<T, TKey> where T : class, IEntity<TKey> where TKey : notnull
     {
-        private readonly DbSet<T> dbSet;
-        private readonly DbContext dbContext;
+        protected readonly DbSet<T> dbSet;
+        protected readonly DbContext dbContext;
 
         public Repository(DbContext dbContext)
         {
