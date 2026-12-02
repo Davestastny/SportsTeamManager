@@ -1,17 +1,51 @@
-namespace UTB.SportTeam.Web
-{
-    public class Program
-    {
-        public static void Main(string[] args)
-        {
-            CreateHostBuilder(args).Build().Run();
-        }
+using Microsoft.EntityFrameworkCore;
+using UTB.SportTeam.Domain.Entities.Interfaces.Repository;
+using UTB.SportTeam.Infrastructure.Database;
+using UTB.SportTeam.Infrastructure.Repository;
 
-        public static IHostBuilder CreateHostBuilder(string[] args) =>
-            Host.CreateDefaultBuilder(args)
-                .ConfigureWebHostDefaults(webBuilder =>
-                {
-                    webBuilder.UseStartup<Startup>();
-                });
-    }
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllersWithViews();
+
+// Databáze - EF Core + MySQL (connection string je v appsettings.json)
+string connectionString = builder.Configuration.GetConnectionString("MySql")!;
+ServerVersion serverVersion = MySqlServerVersion.AutoDetect(connectionString);
+if (serverVersion == null)
+{
+    // pokud AutoDetect() nefunguje, je možné verzi zadat ručně
+    serverVersion = new MySqlServerVersion("8.0.43");
 }
+builder.Services.AddDbContext<SportTeamDbContext>(optionsBuilder => optionsBuilder.UseMySql(connectionString, serverVersion));
+
+// Generický Repository přijímá obecný DbContext -> předáme mu náš SportTeamDbContext
+builder.Services.AddScoped<DbContext>(sp => sp.GetRequiredService<SportTeamDbContext>());
+builder.Services.AddScoped(typeof(IRepository<,>), typeof(Repository<,>));
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+
+app.UseRouting();
+
+app.UseAuthorization();
+
+app.MapStaticAssets();
+
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}")
+    .WithStaticAssets();
+
+app.Run();
