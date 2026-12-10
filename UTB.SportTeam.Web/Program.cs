@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using UTB.SportTeam.Application.Abstraction;
+using UTB.SportTeam.Application.Implementation;
 using UTB.SportTeam.Domain.Entities.Interfaces.Repository;
 using UTB.SportTeam.Infrastructure.Database;
 using UTB.SportTeam.Infrastructure.Repository;
@@ -10,10 +12,14 @@ builder.Services.AddControllersWithViews();
 
 // Databáze - EF Core + MySQL (connection string je v appsettings.json)
 string connectionString = builder.Configuration.GetConnectionString("MySql")!;
-ServerVersion serverVersion = MySqlServerVersion.AutoDetect(connectionString);
-if (serverVersion == null)
+ServerVersion serverVersion;
+try
 {
-    // pokud AutoDetect() nefunguje, je možné verzi zadat ručně
+    serverVersion = MySqlServerVersion.AutoDetect(connectionString);
+}
+catch
+{
+    // AutoDetect() hodi vyjimku, kdyz se neumi pripojit (napr. pri tvorbe migrace) - verze se zada rucne
     serverVersion = new MySqlServerVersion("8.0.43");
 }
 builder.Services.AddDbContext<SportTeamDbContext>(optionsBuilder => optionsBuilder.UseMySql(connectionString, serverVersion));
@@ -25,6 +31,12 @@ builder.Services.AddScoped<ITrainingRepository, TrainingRepository>();
 builder.Services.AddScoped<IMatchRepository, MatchRepository>();
 builder.Services.AddScoped<ITrainingAttendanceRepository, TrainingAttendanceRepository>();
 builder.Services.AddScoped<IPlayerMatchStatRepository, PlayerMatchStatRepository>();
+
+// Registrace aplikacnich sluzeb (controllery pracuji jen se sluzbami)
+builder.Services.AddScoped<ITeamService, TeamService>();
+builder.Services.AddScoped<IPlayerService, PlayerService>();
+builder.Services.AddScoped<ITrainingService, TrainingService>();
+builder.Services.AddScoped<IMatchService, MatchService>();
 
 var app = builder.Build();
 
