@@ -44,5 +44,13 @@ namespace UTB.SportTeam.Application.Implementation
             playerRepository.Delete(player);
             return true;
         }
+
+        public bool IsJerseyNumberTaken(Player player)
+        {
+            // hledame jineho hrace (jine Id) ve stejnem tymu se stejnym cislem
+            return playerRepository.GetAll(p => p.TeamId == player.TeamId
+                                             && p.JerseyNumber == player.JerseyNumber
+                                             && p.Id != player.Id).Any();
+        }
     }
 }

@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using UTB.SportTeam.Domain.Validations;
 
 namespace UTB.SportTeam.Domain.Entities
 {
@@ -15,6 +16,8 @@ namespace UTB.SportTeam.Domain.Entities
         [StringLength(50)]
         public string LastName { get; set; } = string.Empty;
 
+        [DataType(DataType.Date)]
+        [MinimumAge(6)]
         public DateTime DateOfBirth { get; set; }
 
         [Range(1, 99)]

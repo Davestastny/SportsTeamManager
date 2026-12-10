@@ -9,5 +9,8 @@ namespace UTB.SportTeam.Application.Abstraction
         void Create(Player player);
         void Edit(Player player);
         bool Delete(int id);
+
+        // serverova validace - cislo dresu musi byt v ramci tymu unikatni
+        bool IsJerseyNumberTaken(Player player);
     }
 }
