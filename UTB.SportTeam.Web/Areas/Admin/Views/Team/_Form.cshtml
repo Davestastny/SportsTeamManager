@@ -1,0 +1,32 @@
+@model Team
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Name" class="form-label">Název</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Sport" class="form-label">Sport</label>
+        <input asp-for="Sport" class="form-control" />
+        <span asp-validation-for="Sport" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Category" class="form-label">Kategorie</label>
+        <input asp-for="Category" class="form-control" />
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="CoachName" class="form-label">Trenér</label>
+        <input asp-for="CoachName" class="form-control" />
+        <span asp-validation-for="CoachName" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="FoundedYear" class="form-label">Rok založení</label>
+        <input asp-for="FoundedYear" class="form-control" />
+        <span asp-validation-for="FoundedYear" class="text-danger"></span>
+    </div>
+</div>

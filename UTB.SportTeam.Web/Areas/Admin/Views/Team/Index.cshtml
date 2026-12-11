@@ -1,0 +1,43 @@
+@model IList<Team>
+@{
+    ViewData["Title"] = "Správa týmů";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a asp-action="Create" class="btn btn-success">+ Nový tým</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Název</th>
+                <th>Sport</th>
+                <th>Kategorie</th>
+                <th>Trenér</th>
+                <th>Založen</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Team team in Model)
+            {
+                <tr>
+                    <td>@team.Name</td>
+                    <td>@team.Sport</td>
+                    <td>@team.Category</td>
+                    <td>@team.CoachName</td>
+                    <td>@team.FoundedYear</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@team.Id" class="btn btn-sm btn-primary">Upravit</a>
+                        <form asp-action="Delete" asp-route-id="@team.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Opravdu smazat tým i s hráči, tréninky a zápasy?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Smazat</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

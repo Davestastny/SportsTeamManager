@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using UTB.SportTeam.Application.Abstraction;
 using UTB.SportTeam.Application.Implementation;
@@ -8,6 +9,12 @@ using UTB.SportTeam.Infrastructure.Repository;
 using UTB.SportTeam.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Ceska kultura (datumy), ale desetinna tecka - aby fungovaly inputy typu number i klientska validace
+CultureInfo culture = new CultureInfo("cs-CZ");
+culture.NumberFormat.NumberDecimalSeparator = ".";
+CultureInfo.DefaultThreadCurrentCulture = culture;
+CultureInfo.DefaultThreadCurrentUICulture = culture;
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
