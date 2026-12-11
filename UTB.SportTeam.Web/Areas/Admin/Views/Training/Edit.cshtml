@@ -1,0 +1,16 @@
+@model Training
+@{
+    ViewData["Title"] = "Úprava tréninku";
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<form asp-action="Edit" method="post">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Uložit</button>
+    <a asp-action="Index" class="btn btn-secondary">Zpět</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

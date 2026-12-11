@@ -1,0 +1,37 @@
+@model Training
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="TeamId" class="form-label">Tým</label>
+        <select asp-for="TeamId" asp-items="ViewBag.Teams" class="form-select"></select>
+        <span asp-validation-for="TeamId" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="StartTime" class="form-label">Začátek</label>
+        <input asp-for="StartTime" class="form-control" />
+        <span asp-validation-for="StartTime" class="text-danger"></span>
+    </div>
+    <div class="col-md-2 mb-3">
+        <label asp-for="DurationMinutes" class="form-label">Délka (min)</label>
+        <input asp-for="DurationMinutes" class="form-control" />
+        <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Location" class="form-label">Místo</label>
+        <input asp-for="Location" class="form-control" />
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Focus" class="form-label">Zaměření</label>
+        <input asp-for="Focus" class="form-control" />
+        <span asp-validation-for="Focus" class="text-danger"></span>
+    </div>
+    <div class="col-12 mb-3">
+        <label asp-for="Note" class="form-label">Poznámka</label>
+        <textarea asp-for="Note" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Note" class="text-danger"></span>
+    </div>
+</div>

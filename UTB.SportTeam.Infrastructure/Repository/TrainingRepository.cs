@@ -17,5 +17,11 @@ namespace UTB.SportTeam.Infrastructure.Repository
                         .OrderByDescending(t => t.StartTime)
                         .ToList();
         }
+
+        public Training? GetWithTeam(int id)
+        {
+            return dbSet.Include(t => t.Team)
+                        .FirstOrDefault(t => t.Id == id);
+        }
     }
 }

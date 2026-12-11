@@ -1,0 +1,51 @@
+@model Training
+@{
+    ViewData["Title"] = "Docházka na tréninku";
+    IList<TrainingAttendance> attendances = ViewBag.Attendances;
+}
+
+<h1 class="h3">@ViewData["Title"]</h1>
+<p class="text-muted">
+    @Model.Team?.Name · @Model.StartTime.ToString("d. M. yyyy HH:mm") · @Model.Location
+    @if (!string.IsNullOrEmpty(Model.Focus))
+    {
+        <span>· @Model.Focus</span>
+    }
+</p>
+
+<div class="mb-3">
+    <a asp-controller="Attendance" asp-action="Create" asp-route-trainingId="@Model.Id" class="btn btn-success">+ Zapsat hráče</a>
+    <a asp-action="Index" class="btn btn-secondary">Zpět na tréninky</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Hráč</th>
+                <th>Stav</th>
+                <th>Hodnocení</th>
+                <th>Poznámka</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (TrainingAttendance attendance in attendances)
+            {
+                <tr>
+                    <td>@attendance.Player?.FullName</td>
+                    <td>@Html.DisplayFor(m => attendance.Status)</td>
+                    <td>@attendance.PerformanceRating</td>
+                    <td>@attendance.Note</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-controller="Attendance" asp-action="Edit" asp-route-id="@attendance.Id" class="btn btn-sm btn-primary">Upravit</a>
+                        <form asp-controller="Attendance" asp-action="Delete" asp-route-id="@attendance.Id" asp-route-trainingId="@Model.Id"
+                              method="post" class="d-inline" onsubmit="return confirm('Smazat záznam docházky?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Smazat</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

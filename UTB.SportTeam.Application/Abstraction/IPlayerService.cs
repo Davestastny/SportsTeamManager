@@ -6,6 +6,7 @@ namespace UTB.SportTeam.Application.Abstraction
     {
         IList<Player> GetAll();
         Player? GetById(int id);
+        IList<Player> GetByTeam(int teamId);
         void Create(Player player);
         void Edit(Player player);
         bool Delete(int id);

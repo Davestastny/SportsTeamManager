@@ -9,5 +9,14 @@ namespace UTB.SportTeam.Application.Abstraction
         void Create(Training training);
         void Edit(Training training);
         bool Delete(int id);
+        Training? GetWithTeam(int id);
+
+        // dochazka hracu na treninku
+        IList<TrainingAttendance> GetAttendances(int trainingId);
+        TrainingAttendance? GetAttendance(int id);
+        void AddAttendance(TrainingAttendance attendance);
+        void EditAttendance(TrainingAttendance attendance);
+        bool DeleteAttendance(int id);
+        bool AttendanceExists(TrainingAttendance attendance);
     }
 }

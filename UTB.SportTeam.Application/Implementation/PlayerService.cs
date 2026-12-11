@@ -23,6 +23,13 @@ namespace UTB.SportTeam.Application.Implementation
             return playerRepository.GetById(id);
         }
 
+        public IList<Player> GetByTeam(int teamId)
+        {
+            return playerRepository.GetAll(p => p.TeamId == teamId)
+                                   .OrderBy(p => p.JerseyNumber)
+                                   .ToList();
+        }
+
         public void Create(Player player)
         {
             playerRepository.Add(player);
