@@ -1,0 +1,49 @@
+@model Match
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="TeamId" class="form-label">Tým</label>
+        <select asp-for="TeamId" asp-items="ViewBag.Teams" class="form-select"></select>
+        <span asp-validation-for="TeamId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Opponent" class="form-label">Soupeř</label>
+        <input asp-for="Opponent" class="form-control" />
+        <span asp-validation-for="Opponent" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="MatchDate" class="form-label">Datum a čas</label>
+        <input asp-for="MatchDate" class="form-control" />
+        <span asp-validation-for="MatchDate" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Location" class="form-label">Místo</label>
+        <input asp-for="Location" class="form-control" />
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Competition" class="form-label">Soutěž</label>
+        <input asp-for="Competition" class="form-control" />
+        <span asp-validation-for="Competition" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3 d-flex align-items-end">
+        <div class="form-check">
+            <input asp-for="IsHomeMatch" class="form-check-input" />
+            <label asp-for="IsHomeMatch" class="form-check-label">Domácí zápas</label>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="GoalsFor" class="form-label">Góly týmu</label>
+        <input asp-for="GoalsFor" class="form-control" />
+        <span asp-validation-for="GoalsFor" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="GoalsAgainst" class="form-label">Góly soupeře</label>
+        <input asp-for="GoalsAgainst" class="form-control" />
+        <span asp-validation-for="GoalsAgainst" class="text-danger"></span>
+    </div>
+</div>
+<p class="text-muted small">Skóre nechte prázdné, dokud se zápas neodehraje.</p>

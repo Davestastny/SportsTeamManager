@@ -17,5 +17,11 @@ namespace UTB.SportTeam.Infrastructure.Repository
                         .OrderByDescending(m => m.MatchDate)
                         .ToList();
         }
+
+        public Match? GetWithTeam(int id)
+        {
+            return dbSet.Include(m => m.Team)
+                        .FirstOrDefault(m => m.Id == id);
+        }
     }
 }

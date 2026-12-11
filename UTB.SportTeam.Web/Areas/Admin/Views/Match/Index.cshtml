@@ -1,0 +1,46 @@
+@model IList<Match>
+@{
+    ViewData["Title"] = "Zápasy";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a asp-action="Create" class="btn btn-success">+ Naplánovat zápas</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Datum</th>
+                <th>Tým</th>
+                <th>Soupeř</th>
+                <th>Soutěž</th>
+                <th>Doma/venku</th>
+                <th>Skóre</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Match match in Model)
+            {
+                <tr>
+                    <td>@match.MatchDate.ToString("d. M. yyyy HH:mm")</td>
+                    <td>@match.Team?.Name</td>
+                    <td>@match.Opponent</td>
+                    <td>@match.Competition</td>
+                    <td>@(match.IsHomeMatch ? "Doma" : "Venku")</td>
+                    <td>@(match.IsPlayed ? $"{match.GoalsFor}:{match.GoalsAgainst}" : "–")</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Details" asp-route-id="@match.Id" class="btn btn-sm btn-info">Statistiky</a>
+                        <a asp-action="Edit" asp-route-id="@match.Id" class="btn btn-sm btn-primary">Upravit</a>
+                        <form asp-action="Delete" asp-route-id="@match.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Opravdu smazat zápas i se statistikami?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Smazat</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

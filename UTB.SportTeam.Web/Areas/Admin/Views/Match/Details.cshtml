@@ -1,0 +1,54 @@
+@model Match
+@{
+    ViewData["Title"] = "Statistiky zápasu";
+    IList<PlayerMatchStat> stats = ViewBag.Stats;
+}
+
+<h1 class="h3">@ViewData["Title"]</h1>
+<p class="text-muted">
+    @Model.Team?.Name vs. @Model.Opponent · @Model.MatchDate.ToString("d. M. yyyy HH:mm")
+    · @(Model.IsPlayed ? $"{Model.GoalsFor}:{Model.GoalsAgainst}" : "zatím neodehráno")
+</p>
+
+<div class="mb-3">
+    <a asp-controller="MatchStat" asp-action="Create" asp-route-matchId="@Model.Id" class="btn btn-success">+ Zapsat statistiku hráče</a>
+    <a asp-action="Index" class="btn btn-secondary">Zpět na zápasy</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Hráč</th>
+                <th>Minuty</th>
+                <th>Góly</th>
+                <th>Asistence</th>
+                <th>ŽK</th>
+                <th>ČK</th>
+                <th>Známka</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (PlayerMatchStat stat in stats)
+            {
+                <tr>
+                    <td>@stat.Player?.FullName</td>
+                    <td>@stat.MinutesPlayed</td>
+                    <td>@stat.Goals</td>
+                    <td>@stat.Assists</td>
+                    <td>@stat.YellowCards</td>
+                    <td>@stat.RedCards</td>
+                    <td>@stat.Rating</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-controller="MatchStat" asp-action="Edit" asp-route-id="@stat.Id" class="btn btn-sm btn-primary">Upravit</a>
+                        <form asp-controller="MatchStat" asp-action="Delete" asp-route-id="@stat.Id" asp-route-matchId="@Model.Id"
+                              method="post" class="d-inline" onsubmit="return confirm('Smazat statistiku?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Smazat</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

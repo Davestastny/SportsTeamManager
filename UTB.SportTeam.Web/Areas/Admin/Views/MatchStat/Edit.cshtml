@@ -1,0 +1,16 @@
+@model PlayerMatchStat
+@{
+    ViewData["Title"] = "Úprava statistiky hráče";
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<form asp-action="Edit" method="post">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Uložit</button>
+    <a asp-controller="Match" asp-action="Details" asp-route-id="@Model.MatchId" class="btn btn-secondary">Zpět</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

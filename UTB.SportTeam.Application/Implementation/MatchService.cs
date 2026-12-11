@@ -7,10 +7,12 @@ namespace UTB.SportTeam.Application.Implementation
     public class MatchService : IMatchService
     {
         private readonly IMatchRepository matchRepository;
+        private readonly IPlayerMatchStatRepository statRepository;
 
-        public MatchService(IMatchRepository matchRepository)
+        public MatchService(IMatchRepository matchRepository, IPlayerMatchStatRepository statRepository)
         {
             this.matchRepository = matchRepository;
+            this.statRepository = statRepository;
         }
 
         public IList<Match> GetAll()
@@ -43,6 +45,51 @@ namespace UTB.SportTeam.Application.Implementation
 
             matchRepository.Delete(match);
             return true;
+        }
+
+        public Match? GetWithTeam(int id)
+        {
+            return matchRepository.GetWithTeam(id);
+        }
+
+        public IList<PlayerMatchStat> GetStats(int matchId)
+        {
+            return statRepository.GetForMatch(matchId);
+        }
+
+        public PlayerMatchStat? GetStat(int id)
+        {
+            return statRepository.GetById(id);
+        }
+
+        public void AddStat(PlayerMatchStat stat)
+        {
+            statRepository.Add(stat);
+        }
+
+        public void EditStat(PlayerMatchStat stat)
+        {
+            statRepository.Edit(stat);
+        }
+
+        public bool DeleteStat(int id)
+        {
+            PlayerMatchStat? stat = statRepository.GetById(id);
+            if (stat == null)
+            {
+                return false;
+            }
+
+            statRepository.Delete(stat);
+            return true;
+        }
+
+        public bool StatExists(PlayerMatchStat stat)
+        {
+            // hrac uz ma v tomto zapase jiny radek statistik
+            return statRepository.GetAll(s => s.MatchId == stat.MatchId
+                                           && s.PlayerId == stat.PlayerId
+                                           && s.Id != stat.Id).Any();
         }
     }
 }
