@@ -1,13 +1,17 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using UTB.SportTeam.Domain.Entities;
+using UTB.SportTeam.Infrastructure.Identity;
 
 namespace UTB.SportTeam.Infrastructure.Database
 {
     /// <summary>
     /// Databázový kontext – v aplikaci reprezentuje databázi.
     /// Každý DbSet odpovídá jedné tabulce.
+    /// Dedi z IdentityDbContext, takze obsahuje i tabulky pro uzivatele a role.
     /// </summary>
-    public class SportTeamDbContext : DbContext
+    public class SportTeamDbContext : IdentityDbContext<User, Role, int>
     {
         public DbSet<Team> Teams { get; set; } = null!;
         public DbSet<Player> Players { get; set; } = null!;
@@ -35,6 +39,12 @@ namespace UTB.SportTeam.Infrastructure.Database
             modelBuilder.Entity<TrainingAttendance>().HasData(databaseInit.CreateTrainingAttendances());
             modelBuilder.Entity<Match>().HasData(databaseInit.CreateMatches());
             modelBuilder.Entity<PlayerMatchStat>().HasData(databaseInit.CreatePlayerMatchStats());
+
+            // Seeding roli a uzivatelu
+            IdentityInit identityInit = new IdentityInit();
+            modelBuilder.Entity<Role>().HasData(identityInit.CreateRoles());
+            modelBuilder.Entity<User>().HasData(identityInit.CreateUsers());
+            modelBuilder.Entity<IdentityUserRole<int>>().HasData(identityInit.CreateUserRoles());
         }
     }
 }

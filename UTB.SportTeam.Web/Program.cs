@@ -3,6 +3,7 @@ using UTB.SportTeam.Application.Abstraction;
 using UTB.SportTeam.Application.Implementation;
 using UTB.SportTeam.Domain.Entities.Interfaces.Repository;
 using UTB.SportTeam.Infrastructure.Database;
+using UTB.SportTeam.Infrastructure.Identity;
 using UTB.SportTeam.Infrastructure.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,6 +24,20 @@ catch
     serverVersion = new MySqlServerVersion("8.0.43");
 }
 builder.Services.AddDbContext<SportTeamDbContext>(optionsBuilder => optionsBuilder.UseMySql(connectionString, serverVersion));
+
+// Identity - prihlasovani uzivatelu a role (konfigurace, proto je zde Infrastructure povolena)
+builder.Services.AddIdentity<User, Role>(options =>
+    {
+        options.User.RequireUniqueEmail = true;
+    })
+    .AddEntityFrameworkStores<SportTeamDbContext>();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.LogoutPath = "/Account/Logout";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+});
 
 // Registrace repozitářů
 builder.Services.AddScoped<ITeamRepository, TeamRepository>();
@@ -51,6 +66,7 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

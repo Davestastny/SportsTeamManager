@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using UTB.SportTeam.Domain.Entities;
+using UTB.SportTeam.Infrastructure.Identity;
 
 namespace UTB.SportTeam.Infrastructure.Database.Configurations
 {
@@ -77,6 +78,18 @@ namespace UTB.SportTeam.Infrastructure.Database.Configurations
 
             // Jeden hráč má v jednom zápase jen jeden řádek statistik
             builder.HasIndex(s => new { s.MatchId, s.PlayerId }).IsUnique();
+        }
+    }
+
+    public class UserConfiguration : IEntityTypeConfiguration<User>
+    {
+        public void Configure(EntityTypeBuilder<User> builder)
+        {
+            // pri smazani hrace zustane uzivatelsky ucet, jen se zrusi propojeni
+            builder.HasOne(u => u.Player)
+                   .WithMany()
+                   .HasForeignKey(u => u.PlayerId)
+                   .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }
