@@ -1,0 +1,43 @@
+@model Player
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="FirstName" class="form-label">Jméno</label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="LastName" class="form-label">Příjmení</label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="DateOfBirth" class="form-label">Datum narození</label>
+        <input asp-for="DateOfBirth" class="form-control" />
+        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="JerseyNumber" class="form-label">Číslo dresu</label>
+        <input asp-for="JerseyNumber" class="form-control" />
+        <span asp-validation-for="JerseyNumber" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Position" class="form-label">Post</label>
+        <select asp-for="Position" asp-items="Html.GetEnumSelectList<PlayerPosition>()" class="form-select"></select>
+        <span asp-validation-for="Position" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="TeamId" class="form-label">Tým</label>
+        <select asp-for="TeamId" asp-items="ViewBag.Teams" class="form-select"></select>
+        <span asp-validation-for="TeamId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3 d-flex align-items-end">
+        <div class="form-check">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label">Aktivní hráč</label>
+        </div>
+    </div>
+</div>

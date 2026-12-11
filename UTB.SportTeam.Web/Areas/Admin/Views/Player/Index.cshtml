@@ -1,0 +1,45 @@
+@model IList<Player>
+@{
+    ViewData["Title"] = "Správa hráčů";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a asp-action="Create" class="btn btn-success">+ Nový hráč</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Jméno</th>
+                <th>Tým</th>
+                <th>Post</th>
+                <th>Datum narození</th>
+                <th>Aktivní</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Player player in Model)
+            {
+                <tr>
+                    <td>@player.JerseyNumber</td>
+                    <td>@player.FullName</td>
+                    <td>@player.Team?.Name</td>
+                    <td>@Html.DisplayFor(m => player.Position)</td>
+                    <td>@player.DateOfBirth.ToString("d. M. yyyy")</td>
+                    <td>@(player.IsActive ? "Ano" : "Ne")</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@player.Id" class="btn btn-sm btn-primary">Upravit</a>
+                        <form asp-action="Delete" asp-route-id="@player.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Opravdu smazat hráče i jeho statistiky?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Smazat</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
