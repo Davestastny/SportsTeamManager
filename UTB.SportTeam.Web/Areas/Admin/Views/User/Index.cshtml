@@ -1,0 +1,40 @@
+@model IList<UTB.SportTeam.Application.ViewModels.UserViewModel>
+@{
+    ViewData["Title"] = "Uživatelé";
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Uživatelské jméno</th>
+                <th>E-mail</th>
+                <th>Telefon</th>
+                <th>Role</th>
+                <th>Propojený hráč</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.UserName</td>
+                    <td>@user.Email</td>
+                    <td>@user.PhoneNumber</td>
+                    <td>@user.Role</td>
+                    <td>@user.PlayerName</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-sm btn-primary">Upravit</a>
+                        <form asp-action="Delete" asp-route-id="@user.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Opravdu smazat uživatele?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Smazat</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

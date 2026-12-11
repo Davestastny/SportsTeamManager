@@ -33,6 +33,11 @@
                                     <li><a class="dropdown-item" asp-area="Admin" asp-controller="Player" asp-action="Index">Hráči</a></li>
                                     <li><a class="dropdown-item" asp-area="Admin" asp-controller="Training" asp-action="Index">Tréninky</a></li>
                                     <li><a class="dropdown-item" asp-area="Admin" asp-controller="Match" asp-action="Index">Zápasy</a></li>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <li><hr class="dropdown-divider" /></li>
+                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller="User" asp-action="Index">Uživatelé</a></li>
+                                    }
                                 </ul>
                             </li>
                         }
