@@ -5,6 +5,7 @@ using UTB.SportTeam.Domain.Entities.Interfaces.Repository;
 using UTB.SportTeam.Infrastructure.Database;
 using UTB.SportTeam.Infrastructure.Identity;
 using UTB.SportTeam.Infrastructure.Repository;
+using UTB.SportTeam.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,6 +53,7 @@ builder.Services.AddScoped<ITeamService, TeamService>();
 builder.Services.AddScoped<IPlayerService, PlayerService>();
 builder.Services.AddScoped<ITrainingService, TrainingService>();
 builder.Services.AddScoped<IMatchService, MatchService>();
+builder.Services.AddScoped<IAccountService, AccountIdentityService>();
 
 var app = builder.Build();
 
