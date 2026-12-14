@@ -105,12 +105,18 @@
         <div class="table-responsive">
             <table class="table table-sm table-striped">
                 <thead>
-                    <tr><th>#</th><th>Jméno</th><th>Post</th></tr>
+                    <tr><th></th><th>#</th><th>Jméno</th><th>Post</th></tr>
                 </thead>
                 <tbody>
                     @foreach (Player player in Model.Players)
                     {
                         <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(player.PhotoPath))
+                                {
+                                    <img src="@player.PhotoPath" alt="" class="rounded" style="width: 40px; height: 40px; object-fit: cover;" />
+                                }
+                            </td>
                             <td>@player.JerseyNumber</td>
                             <td>@player.FullName</td>
                             <td>@Html.DisplayFor(m => player.Position)</td>

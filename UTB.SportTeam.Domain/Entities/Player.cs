@@ -28,6 +28,10 @@ namespace UTB.SportTeam.Domain.Entities
         /// <summary>Neaktivní hráč (odchod, ukončení kariéry) zůstává v DB kvůli historii statistik.</summary>
         public bool IsActive { get; set; } = true;
 
+        /// <summary>Cesta k nahrane fotce hrace (napr. /uploads/players/xxx.jpg).</summary>
+        [StringLength(255)]
+        public string? PhotoPath { get; set; }
+
         // Cizí klíč + navigační property (reference)
         public int TeamId { get; set; }
         public Team? Team { get; set; }

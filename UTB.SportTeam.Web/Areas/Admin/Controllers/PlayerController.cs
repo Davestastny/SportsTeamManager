@@ -13,11 +13,13 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
     {
         private readonly IPlayerService playerService;
         private readonly ITeamService teamService;
+        private readonly IFileUploadService fileUploadService;
 
-        public PlayerController(IPlayerService playerService, ITeamService teamService)
+        public PlayerController(IPlayerService playerService, ITeamService teamService, IFileUploadService fileUploadService)
         {
             this.playerService = playerService;
             this.teamService = teamService;
+            this.fileUploadService = fileUploadService;
         }
 
         public IActionResult Index()
@@ -34,13 +36,19 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(Player player)
+        public async Task<IActionResult> Create(Player player, IFormFile? photo)
         {
             ValidateJerseyNumber(player);
+            ValidatePhoto(photo);
             if (!ModelState.IsValid)
             {
                 FillTeams();
                 return View(player);
+            }
+
+            if (photo != null)
+            {
+                player.PhotoPath = await fileUploadService.SaveImageAsync(photo, "uploads/players");
             }
 
             playerService.Create(player);
@@ -63,13 +71,20 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(Player player)
+        public async Task<IActionResult> Edit(Player player, IFormFile? photo)
         {
             ValidateJerseyNumber(player);
+            ValidatePhoto(photo);
             if (!ModelState.IsValid)
             {
                 FillTeams();
                 return View(player);
+            }
+
+            // novou fotku ulozime, jinak zustane puvodni cesta (hidden pole ve formulari)
+            if (photo != null)
+            {
+                player.PhotoPath = await fileUploadService.SaveImageAsync(photo, "uploads/players");
             }
 
             playerService.Edit(player);
@@ -96,6 +111,20 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
             if (playerService.IsJerseyNumberTaken(player))
             {
                 ModelState.AddModelError(nameof(Player.JerseyNumber), "Toto číslo dresu už v týmu má jiný hráč.");
+            }
+        }
+
+        private void ValidatePhoto(IFormFile? photo)
+        {
+            if (photo == null)
+            {
+                return;
+            }
+
+            string? error = fileUploadService.Validate(photo);
+            if (error != null)
+            {
+                ModelState.AddModelError("photo", error);
             }
         }
 

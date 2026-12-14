@@ -5,7 +5,7 @@
 
 <h1 class="h3 mb-3">@ViewData["Title"]</h1>
 
-<form asp-action="Create" method="post">
+<form asp-action="Create" method="post" enctype="multipart/form-data">
     <partial name="_Form" model="Model" />
     <button type="submit" class="btn btn-primary">Vytvořit</button>
     <a asp-action="Index" class="btn btn-secondary">Zpět</a>

@@ -2,6 +2,7 @@
 
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <input type="hidden" asp-for="Id" />
+<input type="hidden" asp-for="PhotoPath" />
 
 <div class="row">
     <div class="col-md-6 mb-3">
@@ -33,6 +34,16 @@
         <label asp-for="TeamId" class="form-label">Tým</label>
         <select asp-for="TeamId" asp-items="ViewBag.Teams" class="form-select"></select>
         <span asp-validation-for="TeamId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="photo" class="form-label">Fotka (JPG, PNG, WEBP, max 2 MB)</label>
+        <input type="file" id="photo" name="photo" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+        <span asp-validation-for="PhotoPath" class="text-danger"></span>
+        <span class="text-danger">@Html.ValidationMessage("photo")</span>
+        @if (!string.IsNullOrEmpty(Model.PhotoPath))
+        {
+            <img src="@Model.PhotoPath" alt="Fotka hráče" class="img-thumbnail mt-2" style="max-height: 120px;" />
+        }
     </div>
     <div class="col-md-6 mb-3 d-flex align-items-end">
         <div class="form-check">
