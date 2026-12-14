@@ -14,12 +14,15 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
         private readonly IPlayerService playerService;
         private readonly ITeamService teamService;
         private readonly IFileUploadService fileUploadService;
+        private readonly ILogger<PlayerController> logger;
 
-        public PlayerController(IPlayerService playerService, ITeamService teamService, IFileUploadService fileUploadService)
+        public PlayerController(IPlayerService playerService, ITeamService teamService,
+                                IFileUploadService fileUploadService, ILogger<PlayerController> logger)
         {
             this.playerService = playerService;
             this.teamService = teamService;
             this.fileUploadService = fileUploadService;
+            this.logger = logger;
         }
 
         public IActionResult Index()
@@ -52,6 +55,7 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
             }
 
             playerService.Create(player);
+            logger.LogInformation("{User} pridal hrace {PlayerName} (Id {PlayerId})", User.Identity?.Name, player.FullName, player.Id);
             TempData["Message"] = "Hráč byl přidán.";
             return RedirectToAction(nameof(Index));
         }
@@ -88,6 +92,7 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
             }
 
             playerService.Edit(player);
+            logger.LogInformation("{User} upravil hrace Id {PlayerId}", User.Identity?.Name, player.Id);
             TempData["Message"] = "Hráč byl upraven.";
             return RedirectToAction(nameof(Index));
         }
@@ -98,8 +103,11 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
         {
             if (!playerService.Delete(id))
             {
+                logger.LogWarning("Pokus o smazani neexistujiciho hrace Id {PlayerId}", id);
                 return NotFound();
             }
+
+            logger.LogInformation("{User} smazal hrace Id {PlayerId}", User.Identity?.Name, id);
 
             TempData["Message"] = "Hráč byl smazán.";
             return RedirectToAction(nameof(Index));

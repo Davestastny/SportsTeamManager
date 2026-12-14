@@ -13,11 +13,13 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
     {
         private readonly IMatchService matchService;
         private readonly ITeamService teamService;
+        private readonly ILogger<MatchController> logger;
 
-        public MatchController(IMatchService matchService, ITeamService teamService)
+        public MatchController(IMatchService matchService, ITeamService teamService, ILogger<MatchController> logger)
         {
             this.matchService = matchService;
             this.teamService = teamService;
+            this.logger = logger;
         }
 
         public IActionResult Index()
@@ -57,6 +59,7 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
             }
 
             matchService.Create(match);
+            logger.LogInformation("{User} naplanoval zapas proti {Opponent} (Id {MatchId})", User.Identity?.Name, match.Opponent, match.Id);
             TempData["Message"] = "Zápas byl naplánován.";
             return RedirectToAction(nameof(Index));
         }
@@ -86,6 +89,7 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
             }
 
             matchService.Edit(match);
+            logger.LogInformation("{User} upravil zapas Id {MatchId}, skore {GoalsFor}:{GoalsAgainst}", User.Identity?.Name, match.Id, match.GoalsFor, match.GoalsAgainst);
             TempData["Message"] = "Zápas byl upraven.";
             return RedirectToAction(nameof(Index));
         }
@@ -96,8 +100,11 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
         {
             if (!matchService.Delete(id))
             {
+                logger.LogWarning("Pokus o smazani neexistujiciho zapasu Id {MatchId}", id);
                 return NotFound();
             }
+
+            logger.LogInformation("{User} smazal zapas Id {MatchId}", User.Identity?.Name, id);
 
             TempData["Message"] = "Zápas byl smazán.";
             return RedirectToAction(nameof(Index));

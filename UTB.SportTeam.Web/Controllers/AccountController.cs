@@ -7,10 +7,12 @@ namespace UTB.SportTeam.Web.Controllers
     public class AccountController : Controller
     {
         private readonly IAccountService accountService;
+        private readonly ILogger<AccountController> logger;
 
-        public AccountController(IAccountService accountService)
+        public AccountController(IAccountService accountService, ILogger<AccountController> logger)
         {
             this.accountService = accountService;
+            this.logger = logger;
         }
 
         [HttpGet]
@@ -31,9 +33,12 @@ namespace UTB.SportTeam.Web.Controllers
             bool success = await accountService.LoginAsync(model);
             if (!success)
             {
+                logger.LogWarning("Neuspesne prihlaseni uzivatele {UserName}", model.UserName);
                 ModelState.AddModelError(string.Empty, "Neplatné uživatelské jméno nebo heslo.");
                 return View(model);
             }
+
+            logger.LogInformation("Uzivatel {UserName} se prihlasil", model.UserName);
 
             // Url.IsLocalUrl - ochrana proti presmerovani na cizi web
             if (!string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
@@ -61,6 +66,7 @@ namespace UTB.SportTeam.Web.Controllers
             IList<string> errors = await accountService.RegisterAsync(model);
             if (errors.Count > 0)
             {
+                logger.LogWarning("Registrace uzivatele {UserName} selhala: {Errors}", model.UserName, string.Join("; ", errors));
                 foreach (string error in errors)
                 {
                     ModelState.AddModelError(string.Empty, error);
@@ -68,6 +74,7 @@ namespace UTB.SportTeam.Web.Controllers
                 return View(model);
             }
 
+            logger.LogInformation("Zaregistroval se novy uzivatel {UserName}", model.UserName);
             return RedirectToAction("Index", "Home");
         }
 
@@ -75,6 +82,7 @@ namespace UTB.SportTeam.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
+            logger.LogInformation("Uzivatel {UserName} se odhlasil", User.Identity?.Name);
             await accountService.LogoutAsync();
             return RedirectToAction("Index", "Home");
         }

@@ -1,5 +1,7 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
+using Serilog.Events;
 using UTB.SportTeam.Application.Abstraction;
 using UTB.SportTeam.Application.Implementation;
 using UTB.SportTeam.Domain.Entities.Interfaces.Repository;
@@ -15,6 +17,13 @@ CultureInfo culture = new CultureInfo("cs-CZ");
 culture.NumberFormat.NumberDecimalSeparator = ".";
 CultureInfo.DefaultThreadCurrentCulture = culture;
 CultureInfo.DefaultThreadCurrentUICulture = culture;
+
+// Logovani pres Serilog - do konzole a do souboru Logs/log-YYYYMMDD.txt (novy soubor kazdy den)
+builder.Services.AddSerilog(loggerConfiguration => loggerConfiguration
+    .MinimumLevel.Information()
+    .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
+    .WriteTo.Console()
+    .WriteTo.File("Logs/log-.txt", rollingInterval: RollingInterval.Day));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

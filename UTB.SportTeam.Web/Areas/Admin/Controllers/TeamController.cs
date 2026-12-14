@@ -11,10 +11,12 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
     public class TeamController : Controller
     {
         private readonly ITeamService teamService;
+        private readonly ILogger<TeamController> logger;
 
-        public TeamController(ITeamService teamService)
+        public TeamController(ITeamService teamService, ILogger<TeamController> logger)
         {
             this.teamService = teamService;
+            this.logger = logger;
         }
 
         public IActionResult Index()
@@ -38,6 +40,7 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
             }
 
             teamService.Create(team);
+            logger.LogInformation("{User} vytvoril tym {TeamName} (Id {TeamId})", User.Identity?.Name, team.Name, team.Id);
             TempData["Message"] = "Tým byl vytvořen.";
             return RedirectToAction(nameof(Index));
         }
@@ -63,6 +66,7 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
             }
 
             teamService.Edit(team);
+            logger.LogInformation("{User} upravil tym Id {TeamId}", User.Identity?.Name, team.Id);
             TempData["Message"] = "Tým byl upraven.";
             return RedirectToAction(nameof(Index));
         }
@@ -73,8 +77,11 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
         {
             if (!teamService.Delete(id))
             {
+                logger.LogWarning("Pokus o smazani neexistujiciho tymu Id {TeamId}", id);
                 return NotFound();
             }
+
+            logger.LogInformation("{User} smazal tym Id {TeamId}", User.Identity?.Name, id);
 
             TempData["Message"] = "Tým byl smazán.";
             return RedirectToAction(nameof(Index));

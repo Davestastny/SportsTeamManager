@@ -17,11 +17,13 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
     {
         private readonly IUserService userService;
         private readonly IPlayerService playerService;
+        private readonly ILogger<UserController> logger;
 
-        public UserController(IUserService userService, IPlayerService playerService)
+        public UserController(IUserService userService, IPlayerService playerService, ILogger<UserController> logger)
         {
             this.userService = userService;
             this.playerService = playerService;
+            this.logger = logger;
         }
 
         public async Task<IActionResult> Index()
@@ -63,6 +65,7 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
                 return View(model);
             }
 
+            logger.LogInformation("{Admin} upravil uzivatele {UserName}, role {Role}", User.Identity?.Name, model.UserName, model.Role);
             TempData["Message"] = "Uživatel byl upraven.";
             return RedirectToAction(nameof(Index));
         }
@@ -85,6 +88,7 @@ namespace UTB.SportTeam.Web.Areas.Admin.Controllers
             }
 
             await userService.DeleteAsync(id);
+            logger.LogInformation("{Admin} smazal uzivatele {UserName}", User.Identity?.Name, user.UserName);
             TempData["Message"] = "Uživatel byl smazán.";
             return RedirectToAction(nameof(Index));
         }
