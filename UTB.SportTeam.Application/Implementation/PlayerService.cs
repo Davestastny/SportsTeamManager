@@ -1,4 +1,5 @@
 using UTB.SportTeam.Application.Abstraction;
+using UTB.SportTeam.Application.ViewModels;
 using UTB.SportTeam.Domain.Entities;
 using UTB.SportTeam.Domain.Entities.Interfaces.Repository;
 
@@ -7,10 +8,16 @@ namespace UTB.SportTeam.Application.Implementation
     public class PlayerService : IPlayerService
     {
         private readonly IPlayerRepository playerRepository;
+        private readonly ITrainingAttendanceRepository attendanceRepository;
+        private readonly IPlayerMatchStatRepository statRepository;
 
-        public PlayerService(IPlayerRepository playerRepository)
+        public PlayerService(IPlayerRepository playerRepository,
+                             ITrainingAttendanceRepository attendanceRepository,
+                             IPlayerMatchStatRepository statRepository)
         {
             this.playerRepository = playerRepository;
+            this.attendanceRepository = attendanceRepository;
+            this.statRepository = statRepository;
         }
 
         public IList<Player> GetAll()
@@ -50,6 +57,22 @@ namespace UTB.SportTeam.Application.Implementation
 
             playerRepository.Delete(player);
             return true;
+        }
+
+        public PlayerStatsViewModel? GetStats(int playerId)
+        {
+            Player? player = playerRepository.GetById(playerId);
+            if (player == null)
+            {
+                return null;
+            }
+
+            return new PlayerStatsViewModel
+            {
+                Player = player,
+                Attendances = attendanceRepository.GetForPlayer(playerId),
+                MatchStats = statRepository.GetForPlayer(playerId)
+            };
         }
 
         public bool IsJerseyNumberTaken(Player player)

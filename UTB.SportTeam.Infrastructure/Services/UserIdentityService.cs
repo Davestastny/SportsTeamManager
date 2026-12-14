@@ -90,6 +90,12 @@ namespace UTB.SportTeam.Infrastructure.Services
             return roleManager.Roles.Select(r => r.Name!).OrderBy(n => n).ToList();
         }
 
+        public async Task<int?> GetPlayerIdAsync(string userName)
+        {
+            User? user = await userManager.FindByNameAsync(userName);
+            return user?.PlayerId;
+        }
+
         private async Task<UserViewModel> ToViewModelAsync(User user)
         {
             IList<string> roles = await userManager.GetRolesAsync(user);

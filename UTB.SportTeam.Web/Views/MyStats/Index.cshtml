@@ -1,0 +1,69 @@
+@model UTB.SportTeam.Application.ViewModels.PlayerStatsViewModel
+@{
+    ViewData["Title"] = "Moje statistiky";
+}
+
+<h1 class="h3">@ViewData["Title"]</h1>
+<p class="text-muted">@Model.Player.FullName · #@Model.Player.JerseyNumber · @Html.DisplayFor(m => m.Player.Position)</p>
+
+<div class="row g-3 mb-4 text-center">
+    <div class="col-6 col-md-3">
+        <div class="border rounded p-3"><div class="fs-3">@Model.TotalGoals</div><div class="text-muted small">Góly</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="border rounded p-3"><div class="fs-3">@Model.TotalAssists</div><div class="text-muted small">Asistence</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="border rounded p-3"><div class="fs-3">@Model.TotalMinutes</div><div class="text-muted small">Odehrané minuty</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="border rounded p-3"><div class="fs-3">@Model.PresentCount / @Model.Attendances.Count</div><div class="text-muted small">Účast na trénincích</div></div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <h2 class="h5">Zápasy</h2>
+        <div class="table-responsive">
+            <table class="table table-sm table-striped">
+                <thead>
+                    <tr><th>Datum</th><th>Soupeř</th><th>Min</th><th>G</th><th>A</th><th>Karty</th><th>Známka</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (PlayerMatchStat stat in Model.MatchStats)
+                    {
+                        <tr>
+                            <td>@stat.Match?.MatchDate.ToString("d. M. yyyy")</td>
+                            <td>@stat.Match?.Opponent</td>
+                            <td>@stat.MinutesPlayed</td>
+                            <td>@stat.Goals</td>
+                            <td>@stat.Assists</td>
+                            <td>@stat.YellowCards ŽK / @stat.RedCards ČK</td>
+                            <td>@stat.Rating</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <h2 class="h5">Tréninky</h2>
+        <div class="table-responsive">
+            <table class="table table-sm table-striped">
+                <thead>
+                    <tr><th>Datum</th><th>Stav</th><th>Hodnocení</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (TrainingAttendance attendance in Model.Attendances)
+                    {
+                        <tr>
+                            <td>@attendance.Training?.StartTime.ToString("d. M. yyyy")</td>
+                            <td>@Html.DisplayFor(m => attendance.Status)</td>
+                            <td>@attendance.PerformanceRating</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

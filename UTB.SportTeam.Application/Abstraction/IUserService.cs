@@ -15,5 +15,8 @@ namespace UTB.SportTeam.Application.Abstraction
         Task<bool> DeleteAsync(int id);
 
         IList<string> GetRoleNames();
+
+        // Id hrace propojeneho s uzivatelem (null = neni propojen)
+        Task<int?> GetPlayerIdAsync(string userName);
     }
 }

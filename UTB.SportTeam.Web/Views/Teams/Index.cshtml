@@ -1,0 +1,24 @@
+@model IList<Team>
+@{
+    ViewData["Title"] = "Týmy";
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<div class="row g-3">
+    @foreach (Team team in Model)
+    {
+        <div class="col-sm-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title">@team.Name</h2>
+                    <p class="card-text text-muted mb-2">@team.Sport · @team.Category</p>
+                    <p class="card-text small">Trenér: @team.CoachName</p>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a asp-action="Detail" asp-route-id="@team.Id" class="btn btn-primary btn-sm">Detail týmu</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

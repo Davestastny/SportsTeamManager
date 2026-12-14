@@ -1,3 +1,4 @@
+using UTB.SportTeam.Application.ViewModels;
 using UTB.SportTeam.Domain.Entities;
 
 namespace UTB.SportTeam.Application.Abstraction
@@ -9,5 +10,6 @@ namespace UTB.SportTeam.Application.Abstraction
         void Create(Team team);
         void Edit(Team team);
         bool Delete(int id);
+        TeamDetailViewModel? GetDetail(int id);
     }
 }

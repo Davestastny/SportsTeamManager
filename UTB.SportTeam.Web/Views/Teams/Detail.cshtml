@@ -1,0 +1,125 @@
+@model UTB.SportTeam.Application.ViewModels.TeamDetailViewModel
+@{
+    ViewData["Title"] = Model.Team.Name;
+}
+
+<h1 class="h3">@Model.Team.Name</h1>
+<p class="text-muted">
+    @Model.Team.Sport · @Model.Team.Category · trenér @Model.Team.CoachName
+    · bilance @Model.Wins výher / @Model.Draws remíz / @Model.Losses proher
+</p>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <h2 class="h5">Plánované tréninky</h2>
+        @if (Model.UpcomingTrainings.Count == 0)
+        {
+            <p class="text-muted">Žádný naplánovaný trénink.</p>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (Training training in Model.UpcomingTrainings)
+                {
+                    <li class="list-group-item">
+                        <strong>@training.StartTime.ToString("d. M. yyyy HH:mm")</strong>
+                        · @training.DurationMinutes min · @training.Location
+                        @if (!string.IsNullOrEmpty(training.Focus))
+                        {
+                            <span class="text-muted">· @training.Focus</span>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+
+    <div class="col-lg-6">
+        <h2 class="h5">Nadcházející zápasy</h2>
+        @if (Model.UpcomingMatches.Count == 0)
+        {
+            <p class="text-muted">Žádný naplánovaný zápas.</p>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (Match match in Model.UpcomingMatches)
+                {
+                    <li class="list-group-item">
+                        <strong>@match.MatchDate.ToString("d. M. yyyy HH:mm")</strong>
+                        · @match.Opponent (@(match.IsHomeMatch ? "doma" : "venku"))
+                        <span class="text-muted">· @match.Competition</span>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+
+    <div class="col-lg-6">
+        <h2 class="h5">Výsledky</h2>
+        <div class="table-responsive">
+            <table class="table table-sm table-striped">
+                <thead>
+                    <tr><th>Datum</th><th>Soupeř</th><th>Skóre</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (Match match in Model.PlayedMatches)
+                    {
+                        <tr>
+                            <td>@match.MatchDate.ToString("d. M. yyyy")</td>
+                            <td>@match.Opponent</td>
+                            <td>@match.GoalsFor:@match.GoalsAgainst</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <h2 class="h5">Statistiky hráčů</h2>
+        <div class="table-responsive">
+            <table class="table table-sm table-striped">
+                <thead>
+                    <tr><th>#</th><th>Hráč</th><th>Zápasy</th><th>Góly</th><th>Asistence</th><th>Docházka</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var stat in Model.PlayerStats)
+                    {
+                        <tr>
+                            <td>@stat.JerseyNumber</td>
+                            <td>@stat.FullName</td>
+                            <td>@stat.MatchesPlayed</td>
+                            <td>@stat.Goals</td>
+                            <td>@stat.Assists</td>
+                            <td>@(stat.AttendancePercent.HasValue ? stat.AttendancePercent + " %" : "–")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <h2 class="h5">Soupiska</h2>
+        <div class="table-responsive">
+            <table class="table table-sm table-striped">
+                <thead>
+                    <tr><th>#</th><th>Jméno</th><th>Post</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (Player player in Model.Players)
+                    {
+                        <tr>
+                            <td>@player.JerseyNumber</td>
+                            <td>@player.FullName</td>
+                            <td>@Html.DisplayFor(m => player.Position)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Zpět na týmy</a>

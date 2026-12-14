@@ -7,4 +7,13 @@
 <div class="text-center">
     <h1 class="display-5">Správa sportovního týmu</h1>
     <p class="lead">Plánování tréninků, sledování výkonu hráčů a statistiky zápasů.</p>
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <a asp-controller="Teams" asp-action="Index" class="btn btn-primary">Přehled týmů</a>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Přihlásit se</a>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary">Registrace</a>
+    }
 </div>

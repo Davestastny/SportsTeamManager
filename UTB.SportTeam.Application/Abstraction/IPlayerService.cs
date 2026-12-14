@@ -1,3 +1,4 @@
+using UTB.SportTeam.Application.ViewModels;
 using UTB.SportTeam.Domain.Entities;
 
 namespace UTB.SportTeam.Application.Abstraction
@@ -10,6 +11,7 @@ namespace UTB.SportTeam.Application.Abstraction
         void Create(Player player);
         void Edit(Player player);
         bool Delete(int id);
+        PlayerStatsViewModel? GetStats(int playerId);
 
         // serverova validace - cislo dresu musi byt v ramci tymu unikatni
         bool IsJerseyNumberTaken(Player player);

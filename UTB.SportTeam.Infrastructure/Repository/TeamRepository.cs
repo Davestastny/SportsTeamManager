@@ -10,5 +10,15 @@ namespace UTB.SportTeam.Infrastructure.Repository
         public TeamRepository(SportTeamDbContext context) : base(context)
         {
         }
+
+        public Team? GetWithDetails(int id)
+        {
+            return dbSet.Include(t => t.Players).ThenInclude(p => p.MatchStats)
+                        .Include(t => t.Players).ThenInclude(p => p.TrainingAttendances)
+                        .Include(t => t.Trainings)
+                        .Include(t => t.Matches)
+                        .AsSplitQuery()
+                        .FirstOrDefault(t => t.Id == id);
+        }
     }
 }

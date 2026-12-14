@@ -21,9 +21,18 @@
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Teams" asp-action="Index">Týmy</a>
+                            </li>
+                        }
+                        @if (User.IsInRole("Hrac"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="MyStats" asp-action="Index">Moje statistiky</a>
+                            </li>
+                        }
                         @if (User.IsInRole("Admin") || User.IsInRole("Trener"))
                         {
                             <li class="nav-item dropdown">
