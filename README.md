@@ -6,12 +6,31 @@ Vícevrstvá ASP.NET Core MVC aplikace (.NET 10, EF Core 10, MySQL přes MySql.E
 
 | Projekt | Obsah |
 |---|---|
-| `UTB.SportTeam.Domain` | Entity (`Team`, `Player`, `Training`, `TrainingAttendance`, `Match`, `PlayerMatchStat`), enumy, `IEntity<TKey>`, generické `IRepository<T, TKey>` |
-| `UTB.SportTeam.Infrastructure` | `SportTeamDbContext`, Fluent API konfigurace vazeb, seed data (`DatabaseInit`), generický `Repository<T, TKey>`, migrace |
-| `UTB.SportTeam.Application` | Vrstva pro aplikační služby (budou pracovat přes `IRepository`) |
-| `UTB.SportTeam.Web` | ASP.NET Core MVC: `Startup.cs` (registrace DbContextu a Repository), `wwwroot`, `Controllers`, `Models/ViewModel`, `Views` |
+| `UTB.SportTeam.Domain` | Entity (`Team`, `Player`, `Training`, `TrainingAttendance`, `Match`, `PlayerMatchStat`), enumy, `IEntity<TKey>`, rozhraní repozitářů, vlastní validační atribut `MinimumAge`, názvy rolí |
+| `UTB.SportTeam.Infrastructure` | `SportTeamDbContext` (Identity), Fluent API konfigurace vazeb, seed data, generický `Repository<T, TKey>`, migrace, Identity (`User`, `Role`) a služby nad Identity (`AccountIdentityService`, `UserIdentityService`) |
+| `UTB.SportTeam.Application` | Rozhraní a implementace aplikačních služeb (`ITeamService`, `IPlayerService`, `ITrainingService`, `IMatchService`, `IFileUploadService` …) a ViewModely/DTO |
+| `UTB.SportTeam.Web` | ASP.NET Core MVC: `Program.cs` (konfigurace), klientské controllery, Area `Admin`, views |
+| `UTB.SportTeam.Tests` | Unit testy (xUnit + Moq) pro `PlayerController` v administraci |
 
-Závislosti: Web → Application, Infrastructure, Domain; Infrastructure → Domain; Application → Domain.
+Závislosti: Web → Application, Infrastructure (jen konfigurace v `Program.cs`), Domain; Infrastructure → Application, Domain; Application → Domain.
+
+## Role a testovací účty
+
+| Účet | Heslo | Role | Co může |
+|---|---|---|---|
+| `admin` | `Admin123!` | Admin | vše, včetně správy uživatelů a rolí |
+| `trener` | `Trener123!` | Trener | týmy, hráči, tréninky, docházka, zápasy, statistiky (ne uživatelé) |
+| `hrac` | `Hrac123!` | Hrac | přehled týmů a plánu, vlastní statistiky (propojen s hráčem Martin Kučera) |
+
+Nově registrovaný uživatel dostane roli Hráč, propojení s hráčem nastaví admin ve správě uživatelů.
+
+## Funkce
+
+- Registrace, přihlášení a odhlášení (ASP.NET Core Identity).
+- Area `Admin`: správa týmů, hráčů (vč. fotky), tréninků s docházkou, zápasů se statistikami hráčů a uživatelů (admin nemůže měnit hash hesla).
+- Klientská část: přehled týmů, detail týmu (plán, výsledky, soupiska, statistiky hráčů), „Moje statistiky“ pro hráče.
+- Validace: serverová (Data Annotations, vlastní atribut `MinimumAge`, kontroly ve službách) i klientská (jQuery Validation).
+- Logování přes Serilog do konzole a do `UTB.SportTeam.Web/Logs/`.
 
 ## Spuštění
 
@@ -25,7 +44,7 @@ Závislosti: Web → Application, Infrastructure, Domain; Infrastructure → Dom
    Update-Database
    ```
 
-   Vytvoří se databáze `UTB.SportTeam` se 6 tabulkami a ukázkovými daty (1 tým, 5 hráčů, 2 tréninky, 2 zápasy).
+   Vytvoří se databáze `UTB.SportTeam` s tabulkami aplikace i Identity a ukázkovými daty (1 tým, 5 hráčů, 2 tréninky, 2 zápasy, 3 uživatelé).
 4. Spusťte aplikaci (F5).
 
 Přes .NET CLI (ze složky solution):
@@ -42,3 +61,8 @@ Add-Migration NazevMigrace
 Update-Database
 ```
 
+## Testy
+
+```
+dotnet test
+```
