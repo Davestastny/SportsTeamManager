@@ -46,6 +46,14 @@ builder.Services.AddDbContext<SportTeamDbContext>(optionsBuilder => optionsBuild
 builder.Services.AddIdentity<User, Role>(options =>
     {
         options.User.RequireUniqueEmail = true;
+
+        // jmeno muze obsahovat i ceskou diakritiku a mezeru (napr. "Pavel Jurák")
+        options.User.AllowedUserNameCharacters =
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+ " +
+            "áčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ";
+
+        // heslo staci z malych a velkych pismen a cisla, specialni znak neni povinny
+        options.Password.RequireNonAlphanumeric = false;
     })
     .AddEntityFrameworkStores<SportTeamDbContext>();
 
