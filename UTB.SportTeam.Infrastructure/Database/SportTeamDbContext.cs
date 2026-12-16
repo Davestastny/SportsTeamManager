@@ -40,6 +40,14 @@ namespace UTB.SportTeam.Infrastructure.Database
             modelBuilder.Entity<Match>().HasData(databaseInit.CreateMatches());
             modelBuilder.Entity<PlayerMatchStat>().HasData(databaseInit.CreatePlayerMatchStats());
 
+            // dalsi ukazkova data (HasData lze volat opakovane - data se pridaji)
+            modelBuilder.Entity<Team>().HasData(databaseInit.CreateMoreTeams());
+            modelBuilder.Entity<Player>().HasData(databaseInit.CreateMorePlayers());
+            modelBuilder.Entity<Training>().HasData(databaseInit.CreateMoreTrainings());
+            modelBuilder.Entity<TrainingAttendance>().HasData(databaseInit.CreateMoreTrainingAttendances());
+            modelBuilder.Entity<Match>().HasData(databaseInit.CreateMoreMatches());
+            modelBuilder.Entity<PlayerMatchStat>().HasData(databaseInit.CreateMorePlayerMatchStats());
+
             // Seeding roli a uzivatelu
             IdentityInit identityInit = new IdentityInit();
             modelBuilder.Entity<Role>().HasData(identityInit.CreateRoles());

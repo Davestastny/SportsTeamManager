@@ -201,11 +201,91 @@ namespace UTB.SportTeam.Infrastructure.Migrations
                         {
                             Id = 2,
                             Competition = "Krajský přebor",
+                            GoalsAgainst = 2,
+                            GoalsFor = 2,
                             IsHomeMatch = false,
                             Location = "Vsetín",
                             MatchDate = new DateTime(2026, 10, 25, 15, 0, 0, 0, DateTimeKind.Unspecified),
                             Opponent = "FC Vsetín",
                             TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Competition = "Krajský přebor",
+                            GoalsAgainst = 0,
+                            GoalsFor = 1,
+                            IsHomeMatch = true,
+                            Location = "Stadion Letná, Zlín",
+                            MatchDate = new DateTime(2026, 11, 1, 14, 0, 0, 0, DateTimeKind.Unspecified),
+                            Opponent = "1. FC Slovácko B",
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Competition = "Krajský přebor",
+                            GoalsAgainst = 2,
+                            GoalsFor = 0,
+                            IsHomeMatch = false,
+                            Location = "FK Kroměříž",
+                            MatchDate = new DateTime(2026, 11, 8, 14, 0, 0, 0, DateTimeKind.Unspecified),
+                            Opponent = "FK Kroměříž",
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Competition = "Krajský přebor",
+                            IsHomeMatch = true,
+                            Location = "Stadion Letná, Zlín",
+                            MatchDate = new DateTime(2027, 3, 14, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Opponent = "SK Uherský Brod",
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Competition = "Krajský přebor",
+                            GoalsAgainst = 2,
+                            GoalsFor = 4,
+                            IsHomeMatch = true,
+                            Location = "Stadion Letná, Zlín",
+                            MatchDate = new DateTime(2026, 10, 31, 10, 30, 0, 0, DateTimeKind.Unspecified),
+                            Opponent = "TJ Vizovice",
+                            TeamId = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Competition = "Krajský přebor",
+                            IsHomeMatch = false,
+                            Location = "FC Morkovice",
+                            MatchDate = new DateTime(2027, 3, 21, 10, 30, 0, 0, DateTimeKind.Unspecified),
+                            Opponent = "FC Morkovice",
+                            TeamId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Competition = "Krajská liga dorostu",
+                            GoalsAgainst = 3,
+                            GoalsFor = 2,
+                            IsHomeMatch = false,
+                            Location = "FC Vsetín U19",
+                            MatchDate = new DateTime(2026, 11, 7, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            Opponent = "FC Vsetín U19",
+                            TeamId = 3
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Competition = "Krajská liga dorostu",
+                            IsHomeMatch = true,
+                            Location = "Stadion Letná, Zlín",
+                            MatchDate = new DateTime(2027, 3, 20, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            Opponent = "1. FC Slovácko U19",
+                            TeamId = 3
                         });
                 });
 
@@ -307,6 +387,160 @@ namespace UTB.SportTeam.Infrastructure.Migrations
                             LastName = "Veselý",
                             Position = 4,
                             TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            DateOfBirth = new DateTime(1997, 6, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Petr",
+                            IsActive = true,
+                            JerseyNumber = 12,
+                            LastName = "Černý",
+                            Position = 1,
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            DateOfBirth = new DateTime(2000, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "David",
+                            IsActive = true,
+                            JerseyNumber = 5,
+                            LastName = "Pokorný",
+                            Position = 2,
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            DateOfBirth = new DateTime(2003, 9, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Jakub",
+                            IsActive = true,
+                            JerseyNumber = 7,
+                            LastName = "Marek",
+                            Position = 3,
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            DateOfBirth = new DateTime(2001, 4, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Filip",
+                            IsActive = true,
+                            JerseyNumber = 11,
+                            LastName = "Novotný",
+                            Position = 4,
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            DateOfBirth = new DateTime(1995, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Roman",
+                            IsActive = true,
+                            JerseyNumber = 1,
+                            LastName = "Král",
+                            Position = 1,
+                            TeamId = 2
+                        },
+                        new
+                        {
+                            Id = 11,
+                            DateOfBirth = new DateTime(1999, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Michal",
+                            IsActive = true,
+                            JerseyNumber = 3,
+                            LastName = "Beneš",
+                            Position = 2,
+                            TeamId = 2
+                        },
+                        new
+                        {
+                            Id = 12,
+                            DateOfBirth = new DateTime(1996, 3, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Radek",
+                            IsActive = true,
+                            JerseyNumber = 2,
+                            LastName = "Doležal",
+                            Position = 2,
+                            TeamId = 2
+                        },
+                        new
+                        {
+                            Id = 13,
+                            DateOfBirth = new DateTime(2002, 7, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Vojtěch",
+                            IsActive = true,
+                            JerseyNumber = 6,
+                            LastName = "Fiala",
+                            Position = 3,
+                            TeamId = 2
+                        },
+                        new
+                        {
+                            Id = 14,
+                            DateOfBirth = new DateTime(2004, 10, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Adam",
+                            IsActive = true,
+                            JerseyNumber = 9,
+                            LastName = "Sedláček",
+                            Position = 4,
+                            TeamId = 2
+                        },
+                        new
+                        {
+                            Id = 15,
+                            DateOfBirth = new DateTime(2008, 2, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Šimon",
+                            IsActive = true,
+                            JerseyNumber = 1,
+                            LastName = "Zeman",
+                            Position = 1,
+                            TeamId = 3
+                        },
+                        new
+                        {
+                            Id = 16,
+                            DateOfBirth = new DateTime(2007, 5, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Matyáš",
+                            IsActive = true,
+                            JerseyNumber = 4,
+                            LastName = "Kolář",
+                            Position = 2,
+                            TeamId = 3
+                        },
+                        new
+                        {
+                            Id = 17,
+                            DateOfBirth = new DateTime(2008, 9, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Daniel",
+                            IsActive = true,
+                            JerseyNumber = 8,
+                            LastName = "Navrátil",
+                            Position = 3,
+                            TeamId = 3
+                        },
+                        new
+                        {
+                            Id = 18,
+                            DateOfBirth = new DateTime(2007, 11, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Patrik",
+                            IsActive = true,
+                            JerseyNumber = 14,
+                            LastName = "Urban",
+                            Position = 3,
+                            TeamId = 3
+                        },
+                        new
+                        {
+                            Id = 19,
+                            DateOfBirth = new DateTime(2008, 1, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Tadeáš",
+                            IsActive = true,
+                            JerseyNumber = 10,
+                            LastName = "Čermák",
+                            Position = 4,
+                            TeamId = 3
                         });
                 });
 
@@ -412,6 +646,210 @@ namespace UTB.SportTeam.Infrastructure.Migrations
                             Rating = 8.5m,
                             RedCards = 0,
                             YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Assists = 0,
+                            Goals = 0,
+                            MatchId = 2,
+                            MinutesPlayed = 90,
+                            PlayerId = 1,
+                            Rating = 6.5m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Assists = 1,
+                            Goals = 1,
+                            MatchId = 2,
+                            MinutesPlayed = 90,
+                            PlayerId = 4,
+                            Rating = 7.5m,
+                            RedCards = 0,
+                            YellowCards = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Assists = 0,
+                            Goals = 1,
+                            MatchId = 2,
+                            MinutesPlayed = 70,
+                            PlayerId = 9,
+                            Rating = 7.0m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Assists = 1,
+                            Goals = 0,
+                            MatchId = 2,
+                            MinutesPlayed = 90,
+                            PlayerId = 8,
+                            Rating = 6.5m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Assists = 0,
+                            Goals = 0,
+                            MatchId = 3,
+                            MinutesPlayed = 90,
+                            PlayerId = 6,
+                            Rating = 8.0m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Assists = 0,
+                            Goals = 1,
+                            MatchId = 3,
+                            MinutesPlayed = 90,
+                            PlayerId = 5,
+                            Rating = 7.5m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Assists = 1,
+                            Goals = 0,
+                            MatchId = 3,
+                            MinutesPlayed = 85,
+                            PlayerId = 4,
+                            Rating = 7.0m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Assists = 0,
+                            Goals = 0,
+                            MatchId = 3,
+                            MinutesPlayed = 90,
+                            PlayerId = 7,
+                            Rating = 6.5m,
+                            RedCards = 0,
+                            YellowCards = 1
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Assists = 0,
+                            Goals = 0,
+                            MatchId = 4,
+                            MinutesPlayed = 90,
+                            PlayerId = 1,
+                            Rating = 5.5m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Assists = 0,
+                            Goals = 0,
+                            MatchId = 4,
+                            MinutesPlayed = 90,
+                            PlayerId = 4,
+                            Rating = 6.0m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Assists = 0,
+                            Goals = 0,
+                            MatchId = 4,
+                            MinutesPlayed = 60,
+                            PlayerId = 9,
+                            Rating = 5.0m,
+                            RedCards = 0,
+                            YellowCards = 1
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Assists = 0,
+                            Goals = 3,
+                            MatchId = 6,
+                            MinutesPlayed = 90,
+                            PlayerId = 14,
+                            Rating = 9.5m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Assists = 2,
+                            Goals = 1,
+                            MatchId = 6,
+                            MinutesPlayed = 90,
+                            PlayerId = 13,
+                            Rating = 8.0m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Assists = 0,
+                            Goals = 0,
+                            MatchId = 6,
+                            MinutesPlayed = 90,
+                            PlayerId = 10,
+                            Rating = 6.5m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Assists = 0,
+                            Goals = 2,
+                            MatchId = 8,
+                            MinutesPlayed = 90,
+                            PlayerId = 19,
+                            Rating = 8.0m,
+                            RedCards = 0,
+                            YellowCards = 0
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Assists = 1,
+                            Goals = 0,
+                            MatchId = 8,
+                            MinutesPlayed = 90,
+                            PlayerId = 17,
+                            Rating = 6.5m,
+                            RedCards = 0,
+                            YellowCards = 1
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Assists = 0,
+                            Goals = 0,
+                            MatchId = 8,
+                            MinutesPlayed = 90,
+                            PlayerId = 15,
+                            Rating = 5.5m,
+                            RedCards = 0,
+                            YellowCards = 0
                         });
                 });
 
@@ -456,6 +894,24 @@ namespace UTB.SportTeam.Infrastructure.Migrations
                             CoachName = "Petr Novák",
                             FoundedYear = 1998,
                             Name = "FC Zlín Lions",
+                            Sport = "Fotbal"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Category = "Muži B",
+                            CoachName = "Karel Horák",
+                            FoundedYear = 2005,
+                            Name = "FC Zlín Lions B",
+                            Sport = "Fotbal"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Category = "Dorost U19",
+                            CoachName = "Jiří Malý",
+                            FoundedYear = 2010,
+                            Name = "FC Zlín Lions U19",
                             Sport = "Fotbal"
                         });
                 });
@@ -514,6 +970,69 @@ namespace UTB.SportTeam.Infrastructure.Migrations
                             Note = "Příprava na zápas s Otrokovicemi",
                             StartTime = new DateTime(2026, 10, 15, 17, 30, 0, 0, DateTimeKind.Unspecified),
                             TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DurationMinutes = 90,
+                            Focus = "Rozehrávka zezadu",
+                            Location = "Hřiště Vršava",
+                            StartTime = new DateTime(2026, 11, 10, 17, 30, 0, 0, DateTimeKind.Unspecified),
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            DurationMinutes = 90,
+                            Focus = "Kondice v hale",
+                            Location = "Sportovní hala Euronics",
+                            StartTime = new DateTime(2026, 12, 15, 17, 30, 0, 0, DateTimeKind.Unspecified),
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            DurationMinutes = 75,
+                            Focus = "Futsal a technika",
+                            Location = "Sportovní hala Euronics",
+                            StartTime = new DateTime(2026, 12, 17, 17, 30, 0, 0, DateTimeKind.Unspecified),
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            DurationMinutes = 90,
+                            Focus = "Start zimní přípravy",
+                            Location = "Umělá tráva Vršava",
+                            StartTime = new DateTime(2027, 1, 12, 17, 30, 0, 0, DateTimeKind.Unspecified),
+                            TeamId = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            DurationMinutes = 90,
+                            Focus = "Kondice",
+                            Location = "Umělá tráva Vršava",
+                            StartTime = new DateTime(2026, 12, 16, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            TeamId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            DurationMinutes = 75,
+                            Focus = "Střelba",
+                            Location = "Hřiště Vršava",
+                            StartTime = new DateTime(2026, 12, 14, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            TeamId = 3
+                        },
+                        new
+                        {
+                            Id = 9,
+                            DurationMinutes = 75,
+                            Focus = "Hra v malém prostoru",
+                            Location = "Sportovní hala Euronics",
+                            StartTime = new DateTime(2026, 12, 18, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            TeamId = 3
                         });
                 });
 
@@ -590,6 +1109,115 @@ namespace UTB.SportTeam.Infrastructure.Migrations
                             PlayerId = 5,
                             Status = 4,
                             TrainingId = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            PerformanceRating = 7,
+                            PlayerId = 1,
+                            Status = 1,
+                            TrainingId = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            PerformanceRating = 7,
+                            PlayerId = 2,
+                            Status = 1,
+                            TrainingId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            PerformanceRating = 6,
+                            PlayerId = 3,
+                            Status = 1,
+                            TrainingId = 2
+                        },
+                        new
+                        {
+                            Id = 9,
+                            PerformanceRating = 9,
+                            PlayerId = 4,
+                            Status = 1,
+                            TrainingId = 2
+                        },
+                        new
+                        {
+                            Id = 10,
+                            PlayerId = 5,
+                            Status = 4,
+                            TrainingId = 2
+                        },
+                        new
+                        {
+                            Id = 11,
+                            PerformanceRating = 8,
+                            PlayerId = 1,
+                            Status = 1,
+                            TrainingId = 3
+                        },
+                        new
+                        {
+                            Id = 12,
+                            PlayerId = 2,
+                            Status = 2,
+                            TrainingId = 3
+                        },
+                        new
+                        {
+                            Id = 13,
+                            PerformanceRating = 7,
+                            PlayerId = 3,
+                            Status = 1,
+                            TrainingId = 3
+                        },
+                        new
+                        {
+                            Id = 14,
+                            PerformanceRating = 8,
+                            PlayerId = 4,
+                            Status = 1,
+                            TrainingId = 3
+                        },
+                        new
+                        {
+                            Id = 15,
+                            PerformanceRating = 6,
+                            PlayerId = 5,
+                            Status = 1,
+                            TrainingId = 3
+                        },
+                        new
+                        {
+                            Id = 16,
+                            PerformanceRating = 7,
+                            PlayerId = 6,
+                            Status = 1,
+                            TrainingId = 3
+                        },
+                        new
+                        {
+                            Id = 17,
+                            PlayerId = 7,
+                            Status = 3,
+                            TrainingId = 3
+                        },
+                        new
+                        {
+                            Id = 18,
+                            PerformanceRating = 8,
+                            PlayerId = 8,
+                            Status = 1,
+                            TrainingId = 3
+                        },
+                        new
+                        {
+                            Id = 19,
+                            PerformanceRating = 7,
+                            PlayerId = 9,
+                            Status = 1,
+                            TrainingId = 3
                         });
                 });
 

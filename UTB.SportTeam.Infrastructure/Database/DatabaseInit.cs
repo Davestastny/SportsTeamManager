@@ -190,8 +190,8 @@ namespace UTB.SportTeam.Infrastructure.Database
                     Location = "Vsetín",
                     IsHomeMatch = false,
                     Competition = "Krajský přebor",
-                    GoalsFor = null,
-                    GoalsAgainst = null
+                    GoalsFor = 2,
+                    GoalsAgainst = 2
                 }
             };
         }
@@ -260,6 +260,161 @@ namespace UTB.SportTeam.Infrastructure.Database
                     RedCards = 0,
                     Rating = 8.5m
                 }
+            };
+        }
+
+        // ===== Dalsi ukazkova data (aby aplikace nepusobila prazdne) =====
+        // Pomocne metody zkracuji zapis - HasData stale potrebuje vsechna Id a cizi klice rucne.
+
+        public List<Team> CreateMoreTeams()
+        {
+            return new List<Team>
+            {
+                new Team { Id = 2, Name = "FC Zlín Lions B", Sport = "Fotbal", Category = "Muži B", CoachName = "Karel Horák", FoundedYear = 2005 },
+                new Team { Id = 3, Name = "FC Zlín Lions U19", Sport = "Fotbal", Category = "Dorost U19", CoachName = "Jiří Malý", FoundedYear = 2010 }
+            };
+        }
+
+        public List<Player> CreateMorePlayers()
+        {
+            return new List<Player>
+            {
+                // tym 1 - Muzi A
+                NewPlayer(6, "Petr", "Černý", 1997, 6, 12, 12, PlayerPosition.Goalkeeper, 1),
+                NewPlayer(7, "David", "Pokorný", 2000, 2, 3, 5, PlayerPosition.Defender, 1),
+                NewPlayer(8, "Jakub", "Marek", 2003, 9, 17, 7, PlayerPosition.Midfielder, 1),
+                NewPlayer(9, "Filip", "Novotný", 2001, 4, 25, 11, PlayerPosition.Forward, 1),
+                // tym 2 - Muzi B
+                NewPlayer(10, "Roman", "Král", 1995, 8, 8, 1, PlayerPosition.Goalkeeper, 2),
+                NewPlayer(11, "Michal", "Beneš", 1999, 12, 1, 3, PlayerPosition.Defender, 2),
+                NewPlayer(12, "Radek", "Doležal", 1996, 3, 19, 2, PlayerPosition.Defender, 2),
+                NewPlayer(13, "Vojtěch", "Fiala", 2002, 7, 7, 6, PlayerPosition.Midfielder, 2),
+                NewPlayer(14, "Adam", "Sedláček", 2004, 10, 30, 9, PlayerPosition.Forward, 2),
+                // tym 3 - dorost U19
+                NewPlayer(15, "Šimon", "Zeman", 2008, 2, 11, 1, PlayerPosition.Goalkeeper, 3),
+                NewPlayer(16, "Matyáš", "Kolář", 2007, 5, 23, 4, PlayerPosition.Defender, 3),
+                NewPlayer(17, "Daniel", "Navrátil", 2008, 9, 4, 8, PlayerPosition.Midfielder, 3),
+                NewPlayer(18, "Patrik", "Urban", 2007, 11, 15, 14, PlayerPosition.Midfielder, 3),
+                NewPlayer(19, "Tadeáš", "Čermák", 2008, 1, 6, 10, PlayerPosition.Forward, 3)
+            };
+        }
+
+        public List<Training> CreateMoreTrainings()
+        {
+            return new List<Training>
+            {
+                NewTraining(3, 1, new DateTime(2026, 11, 10, 17, 30, 0), 90, "Hřiště Vršava", "Rozehrávka zezadu"),
+                NewTraining(4, 1, new DateTime(2026, 12, 15, 17, 30, 0), 90, "Sportovní hala Euronics", "Kondice v hale"),
+                NewTraining(5, 1, new DateTime(2026, 12, 17, 17, 30, 0), 75, "Sportovní hala Euronics", "Futsal a technika"),
+                NewTraining(6, 1, new DateTime(2027, 1, 12, 17, 30, 0), 90, "Umělá tráva Vršava", "Start zimní přípravy"),
+                NewTraining(7, 2, new DateTime(2026, 12, 16, 18, 0, 0), 90, "Umělá tráva Vršava", "Kondice"),
+                NewTraining(8, 3, new DateTime(2026, 12, 14, 16, 0, 0), 75, "Hřiště Vršava", "Střelba"),
+                NewTraining(9, 3, new DateTime(2026, 12, 18, 16, 0, 0), 75, "Sportovní hala Euronics", "Hra v malém prostoru")
+            };
+        }
+
+        public List<TrainingAttendance> CreateMoreTrainingAttendances()
+        {
+            return new List<TrainingAttendance>
+            {
+                // trenink 2 (15. 10.)
+                NewAttendance(6, 2, 1, AttendanceStatus.Present, 7),
+                NewAttendance(7, 2, 2, AttendanceStatus.Present, 7),
+                NewAttendance(8, 2, 3, AttendanceStatus.Present, 6),
+                NewAttendance(9, 2, 4, AttendanceStatus.Present, 9),
+                NewAttendance(10, 2, 5, AttendanceStatus.Injured, null),
+                // trenink 3 (10. 11.)
+                NewAttendance(11, 3, 1, AttendanceStatus.Present, 8),
+                NewAttendance(12, 3, 2, AttendanceStatus.Absent, null),
+                NewAttendance(13, 3, 3, AttendanceStatus.Present, 7),
+                NewAttendance(14, 3, 4, AttendanceStatus.Present, 8),
+                NewAttendance(15, 3, 5, AttendanceStatus.Present, 6),
+                NewAttendance(16, 3, 6, AttendanceStatus.Present, 7),
+                NewAttendance(17, 3, 7, AttendanceStatus.Excused, null),
+                NewAttendance(18, 3, 8, AttendanceStatus.Present, 8),
+                NewAttendance(19, 3, 9, AttendanceStatus.Present, 7)
+            };
+        }
+
+        public List<Match> CreateMoreMatches()
+        {
+            return new List<Match>
+            {
+                NewMatch(3, 1, "1. FC Slovácko B", new DateTime(2026, 11, 1, 14, 0, 0), true, 1, 0),
+                NewMatch(4, 1, "FK Kroměříž", new DateTime(2026, 11, 8, 14, 0, 0), false, 0, 2),
+                NewMatch(5, 1, "SK Uherský Brod", new DateTime(2027, 3, 14, 15, 0, 0), true, null, null),
+                NewMatch(6, 2, "TJ Vizovice", new DateTime(2026, 10, 31, 10, 30, 0), true, 4, 2),
+                NewMatch(7, 2, "FC Morkovice", new DateTime(2027, 3, 21, 10, 30, 0), false, null, null),
+                NewMatch(8, 3, "FC Vsetín U19", new DateTime(2026, 11, 7, 10, 0, 0), false, 2, 3),
+                NewMatch(9, 3, "1. FC Slovácko U19", new DateTime(2027, 3, 20, 10, 0, 0), true, null, null)
+            };
+        }
+
+        public List<PlayerMatchStat> CreateMorePlayerMatchStats()
+        {
+            return new List<PlayerMatchStat>
+            {
+                // zapas 2 - FC Vsetin 2:2
+                NewStat(6, 2, 1, 90, 0, 0, 0, 6.5m),
+                NewStat(7, 2, 4, 90, 1, 1, 1, 7.5m),
+                NewStat(8, 2, 9, 70, 1, 0, 0, 7.0m),
+                NewStat(9, 2, 8, 90, 0, 1, 0, 6.5m),
+                // zapas 3 - Slovacko B 1:0
+                NewStat(10, 3, 6, 90, 0, 0, 0, 8.0m),
+                NewStat(11, 3, 5, 90, 1, 0, 0, 7.5m),
+                NewStat(12, 3, 4, 85, 0, 1, 0, 7.0m),
+                NewStat(13, 3, 7, 90, 0, 0, 1, 6.5m),
+                // zapas 4 - Kromeriz 0:2
+                NewStat(14, 4, 1, 90, 0, 0, 0, 5.5m),
+                NewStat(15, 4, 4, 90, 0, 0, 0, 6.0m),
+                NewStat(16, 4, 9, 60, 0, 0, 1, 5.0m),
+                // zapas 6 - Vizovice 4:2 (tym B)
+                NewStat(17, 6, 14, 90, 3, 0, 0, 9.5m),
+                NewStat(18, 6, 13, 90, 1, 2, 0, 8.0m),
+                NewStat(19, 6, 10, 90, 0, 0, 0, 6.5m),
+                // zapas 8 - Vsetin U19 2:3 (dorost)
+                NewStat(20, 8, 19, 90, 2, 0, 0, 8.0m),
+                NewStat(21, 8, 17, 90, 0, 1, 1, 6.5m),
+                NewStat(22, 8, 15, 90, 0, 0, 0, 5.5m)
+            };
+        }
+
+        private static Player NewPlayer(int id, string firstName, string lastName, int year, int month, int day,
+                                        int jerseyNumber, PlayerPosition position, int teamId)
+        {
+            return new Player
+            {
+                Id = id, FirstName = firstName, LastName = lastName, DateOfBirth = new DateTime(year, month, day),
+                JerseyNumber = jerseyNumber, Position = position, IsActive = true, TeamId = teamId
+            };
+        }
+
+        private static Training NewTraining(int id, int teamId, DateTime start, int minutes, string location, string focus)
+        {
+            return new Training { Id = id, TeamId = teamId, StartTime = start, DurationMinutes = minutes, Location = location, Focus = focus };
+        }
+
+        private static TrainingAttendance NewAttendance(int id, int trainingId, int playerId, AttendanceStatus status, int? rating)
+        {
+            return new TrainingAttendance { Id = id, TrainingId = trainingId, PlayerId = playerId, Status = status, PerformanceRating = rating };
+        }
+
+        private static Match NewMatch(int id, int teamId, string opponent, DateTime date, bool isHome, int? goalsFor, int? goalsAgainst)
+        {
+            return new Match
+            {
+                Id = id, TeamId = teamId, Opponent = opponent, MatchDate = date, IsHomeMatch = isHome,
+                Location = isHome ? "Stadion Letná, Zlín" : opponent, Competition = teamId == 3 ? "Krajská liga dorostu" : "Krajský přebor",
+                GoalsFor = goalsFor, GoalsAgainst = goalsAgainst
+            };
+        }
+
+        private static PlayerMatchStat NewStat(int id, int matchId, int playerId, int minutes, int goals, int assists, int yellowCards, decimal rating)
+        {
+            return new PlayerMatchStat
+            {
+                Id = id, MatchId = matchId, PlayerId = playerId, MinutesPlayed = minutes,
+                Goals = goals, Assists = assists, YellowCards = yellowCards, RedCards = 0, Rating = rating
             };
         }
     }
