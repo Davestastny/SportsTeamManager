@@ -61,7 +61,7 @@ namespace UTB.SportTeam.Application.Implementation
 
         public PlayerStatsViewModel? GetStats(int playerId)
         {
-            Player? player = playerRepository.GetById(playerId);
+            Player? player = playerRepository.GetWithTeam(playerId);
             if (player == null)
             {
                 return null;

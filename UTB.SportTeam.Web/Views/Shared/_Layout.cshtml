@@ -26,9 +26,15 @@
                             <li class="nav-item">
                                 <a class="nav-link" asp-area="" asp-controller="Teams" asp-action="Index">Týmy</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Matches" asp-action="Index">Zápasy</a>
+                            </li>
                         }
                         @if (User.IsInRole("Hrac"))
                         {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="MyTrainings" asp-action="Index">Moje tréninky</a>
+                            </li>
                             <li class="nav-item">
                                 <a class="nav-link" asp-area="" asp-controller="MyStats" asp-action="Index">Moje statistiky</a>
                             </li>

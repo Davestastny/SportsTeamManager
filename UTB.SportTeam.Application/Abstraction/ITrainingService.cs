@@ -1,3 +1,4 @@
+using UTB.SportTeam.Application.ViewModels;
 using UTB.SportTeam.Domain.Entities;
 
 namespace UTB.SportTeam.Application.Abstraction
@@ -18,5 +19,11 @@ namespace UTB.SportTeam.Application.Abstraction
         void EditAttendance(TrainingAttendance attendance);
         bool DeleteAttendance(int id);
         bool AttendanceExists(TrainingAttendance attendance);
+
+        // hrac - nadchazejici treninky jeho tymu a vlastni omluva / potvrzeni ucasti
+        IList<MyTrainingViewModel> GetUpcomingForPlayer(int playerId);
+
+        // vraci chybovou hlasku, nebo null kdyz se odpoved ulozila
+        string? SetPlayerResponse(int playerId, int trainingId, bool willAttend, string? note);
     }
 }

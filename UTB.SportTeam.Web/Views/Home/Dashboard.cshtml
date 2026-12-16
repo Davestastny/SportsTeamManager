@@ -1,0 +1,116 @@
+@model UTB.SportTeam.Application.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Přehled";
+    bool isStaff = User.IsInRole("Admin") || User.IsInRole("Trener");
+}
+
+<h1 class="h3">Vítejte, @User.Identity?.Name</h1>
+<p class="text-muted">@(Model.TeamName != null ? $"Přehled týmu {Model.TeamName}" : "Přehled všech týmů")</p>
+
+@if (isStaff)
+{
+    <div class="row g-3 mb-4 text-center">
+        <div class="col-6 col-md-3">
+            <a asp-area="Admin" asp-controller="Team" asp-action="Index" class="text-decoration-none">
+                <div class="border rounded p-3 bg-white"><div class="fs-3">@Model.TeamCount</div><div class="text-muted small">Týmy</div></div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a asp-area="Admin" asp-controller="Player" asp-action="Index" class="text-decoration-none">
+                <div class="border rounded p-3 bg-white"><div class="fs-3">@Model.PlayerCount</div><div class="text-muted small">Aktivní hráči</div></div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a asp-area="Admin" asp-controller="Training" asp-action="Index" class="text-decoration-none">
+                <div class="border rounded p-3 bg-white"><div class="fs-3">@Model.TrainingCount</div><div class="text-muted small">Tréninky</div></div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a asp-area="Admin" asp-controller="Match" asp-action="Index" class="text-decoration-none">
+                <div class="border rounded p-3 bg-white"><div class="fs-3">@Model.MatchCount</div><div class="text-muted small">Zápasy</div></div>
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="mb-4">
+        <a asp-controller="MyTrainings" asp-action="Index" class="btn btn-primary">Moje tréninky (omluvit se / potvrdit)</a>
+        <a asp-controller="MyStats" asp-action="Index" class="btn btn-outline-primary">Moje statistiky</a>
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">Nejbližší tréninky</div>
+            <ul class="list-group list-group-flush">
+                @foreach (Training training in Model.NextTrainings)
+                {
+                    <li class="list-group-item">
+                        <strong>@training.StartTime.ToString("d. M. HH:mm")</strong> · @training.Team?.Name
+                        <div class="small text-muted">@training.Location · @training.Focus</div>
+                    </li>
+                }
+                @if (Model.NextTrainings.Count == 0)
+                {
+                    <li class="list-group-item text-muted">Žádný naplánovaný trénink.</li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">Nadcházející zápasy</div>
+            <ul class="list-group list-group-flush">
+                @foreach (Match match in Model.NextMatches)
+                {
+                    <li class="list-group-item">
+                        <strong>@match.MatchDate.ToString("d. M. yyyy")</strong> · @match.Team?.Name – @match.Opponent
+                        <div class="small text-muted">@(match.IsHomeMatch ? "doma" : "venku") · @match.Competition</div>
+                    </li>
+                }
+                @if (Model.NextMatches.Count == 0)
+                {
+                    <li class="list-group-item text-muted">Žádný naplánovaný zápas.</li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">Poslední výsledky</div>
+            <ul class="list-group list-group-flush">
+                @foreach (Match match in Model.LastResults)
+                {
+                    string badge = match.GoalsFor > match.GoalsAgainst ? "bg-success" : match.GoalsFor < match.GoalsAgainst ? "bg-danger" : "bg-secondary";
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a asp-controller="Matches" asp-action="Detail" asp-route-id="@match.Id">@match.Team?.Name – @match.Opponent</a>
+                        <span class="badge @badge">@match.GoalsFor:@match.GoalsAgainst</span>
+                    </li>
+                }
+                @if (Model.LastResults.Count == 0)
+                {
+                    <li class="list-group-item text-muted">Zatím žádný odehraný zápas.</li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">Nejlepší střelci</div>
+            <ol class="list-group list-group-flush list-group-numbered">
+                @foreach (var scorer in Model.TopScorers)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <a asp-controller="Players" asp-action="Detail" asp-route-id="@scorer.PlayerId">@scorer.FullName</a>
+                        <span><strong>@scorer.Goals</strong> G · @scorer.Assists A</span>
+                    </li>
+                }
+            </ol>
+        </div>
+    </div>
+</div>

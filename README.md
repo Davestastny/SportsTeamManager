@@ -28,7 +28,8 @@ Nově registrovaný uživatel dostane roli Hráč, propojení s hráčem nastav�
 
 - Registrace, přihlášení a odhlášení (ASP.NET Core Identity).
 - Area `Admin`: správa týmů, hráčů (vč. fotky), tréninků s docházkou, zápasů se statistikami hráčů a uživatelů (admin nemůže měnit hash hesla).
-- Klientská část: přehled týmů, detail týmu (plán, výsledky, soupiska, statistiky hráčů), „Moje statistiky“ pro hráče.
+- Klientská část: dashboard po přihlášení, přehled týmů, detail týmu (plán, výsledky, soupiska, statistiky hráčů), rozpis a výsledky zápasů, profil hráče.
+- Hráč: „Moje tréninky“ (sám potvrdí účast nebo se omluví s důvodem) a „Moje statistiky“.
 - Validace: serverová (Data Annotations, vlastní atribut `MinimumAge`, kontroly ve službách) i klientská (jQuery Validation).
 - Logování přes Serilog do konzole a do `UTB.SportTeam.Web/Logs/`.
 
@@ -44,7 +45,7 @@ Nově registrovaný uživatel dostane roli Hráč, propojení s hráčem nastav�
    Update-Database
    ```
 
-   Vytvoří se databáze `UTB.SportTeam` s tabulkami aplikace i Identity a ukázkovými daty (1 tým, 5 hráčů, 2 tréninky, 2 zápasy, 3 uživatelé).
+   Vytvoří se databáze `UTB.SportTeam` s tabulkami aplikace i Identity a ukázkovými daty (3 týmy, 19 hráčů, 9 tréninků, 9 zápasů, 3 uživatelé).
 4. Spusťte aplikaci (F5).
 
 Přes .NET CLI (ze složky solution):

@@ -20,6 +20,14 @@ namespace UTB.SportTeam.Application.Implementation
             return matchRepository.GetAllWithTeam();
         }
 
+        public IList<Match> GetForTeam(int? teamId)
+        {
+            // teamId = null -> zapasy vsech tymu
+            return matchRepository.GetAllWithTeam()
+                                  .Where(m => teamId == null || m.TeamId == teamId)
+                                  .ToList();
+        }
+
         public Match? GetById(int id)
         {
             return matchRepository.GetById(id);

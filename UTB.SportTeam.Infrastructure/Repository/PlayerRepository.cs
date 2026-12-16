@@ -18,5 +18,11 @@ namespace UTB.SportTeam.Infrastructure.Repository
                         .ThenBy(p => p.JerseyNumber)
                         .ToList();
         }
+
+        public Player? GetWithTeam(int id)
+        {
+            return dbSet.Include(p => p.Team)
+                        .FirstOrDefault(p => p.Id == id);
+        }
     }
 }

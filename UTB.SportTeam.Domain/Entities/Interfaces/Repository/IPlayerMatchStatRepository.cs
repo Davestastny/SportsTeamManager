@@ -6,5 +6,6 @@ namespace UTB.SportTeam.Domain.Entities.Interfaces.Repository
     {
         IList<PlayerMatchStat> GetForMatch(int matchId);
         IList<PlayerMatchStat> GetForPlayer(int playerId);
+        IList<PlayerMatchStat> GetAllWithPlayer();
     }
 }

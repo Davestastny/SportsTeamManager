@@ -67,7 +67,7 @@
                     {
                         <tr>
                             <td>@match.MatchDate.ToString("d. M. yyyy")</td>
-                            <td>@match.Opponent</td>
+                            <td><a asp-controller="Matches" asp-action="Detail" asp-route-id="@match.Id">@match.Opponent</a></td>
                             <td>@match.GoalsFor:@match.GoalsAgainst</td>
                         </tr>
                     }
@@ -88,7 +88,7 @@
                     {
                         <tr>
                             <td>@stat.JerseyNumber</td>
-                            <td>@stat.FullName</td>
+                            <td><a asp-controller="Players" asp-action="Detail" asp-route-id="@stat.PlayerId">@stat.FullName</a></td>
                             <td>@stat.MatchesPlayed</td>
                             <td>@stat.Goals</td>
                             <td>@stat.Assists</td>
@@ -118,7 +118,7 @@
                                 }
                             </td>
                             <td>@player.JerseyNumber</td>
-                            <td>@player.FullName</td>
+                            <td><a asp-controller="Players" asp-action="Detail" asp-route-id="@player.Id">@player.FullName</a></td>
                             <td>@Html.DisplayFor(m => player.Position)</td>
                         </tr>
                     }

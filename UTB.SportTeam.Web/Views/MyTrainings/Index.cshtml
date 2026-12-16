@@ -1,0 +1,59 @@
+@model IList<UTB.SportTeam.Application.ViewModels.MyTrainingViewModel>
+@{
+    ViewData["Title"] = "Moje tréninky";
+}
+
+<h1 class="h3">@ViewData["Title"]</h1>
+<p class="text-muted">Potvrďte účast na tréninku, nebo se omluvte i s důvodem. Trenér vaši odpověď uvidí v docházce.</p>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (Model.Count == 0)
+{
+    <p>Váš tým nemá žádný naplánovaný trénink.</p>
+}
+
+<div class="row g-3">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6 card-title">@item.Training.StartTime.ToString("dddd d. M. yyyy HH:mm")</h2>
+                    <p class="card-text mb-1">@item.Training.Location · @item.Training.DurationMinutes min</p>
+                    <p class="card-text text-muted small">@item.Training.Focus</p>
+
+                    @if (item.Status == AttendanceStatus.Present)
+                    {
+                        <span class="badge bg-success mb-2">Přijdu</span>
+                    }
+                    else if (item.Status == AttendanceStatus.Excused)
+                    {
+                        <span class="badge bg-warning text-dark mb-2">Omluven: @item.Note</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary mb-2">Zatím bez odpovědi</span>
+                    }
+
+                    <form asp-action="Respond" method="post" class="mb-2">
+                        <input type="hidden" name="trainingId" value="@item.Training.Id" />
+                        <input type="hidden" name="willAttend" value="true" />
+                        <button type="submit" class="btn btn-sm btn-success w-100">Přijdu</button>
+                    </form>
+                    <form asp-action="Respond" method="post">
+                        <input type="hidden" name="trainingId" value="@item.Training.Id" />
+                        <input type="hidden" name="willAttend" value="false" />
+                        <div class="input-group input-group-sm">
+                            <input type="text" name="note" class="form-control" placeholder="Důvod omluvy" maxlength="500" required />
+                            <button type="submit" class="btn btn-outline-warning">Omluvit se</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,62 @@
+@model IList<Match>
+@{
+    ViewData["Title"] = "Zápasy";
+    List<Match> upcoming = Model.Where(m => !m.IsPlayed).OrderBy(m => m.MatchDate).ToList();
+    List<Match> played = Model.Where(m => m.IsPlayed).OrderByDescending(m => m.MatchDate).ToList();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <form method="get" class="d-flex gap-2">
+        <select name="teamId" asp-items="ViewBag.Teams" class="form-select form-select-sm" onchange="this.form.submit()">
+            <option value="">Všechny týmy</option>
+        </select>
+    </form>
+</div>
+
+<h2 class="h5">Nadcházející</h2>
+<div class="table-responsive mb-4">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr><th>Datum</th><th>Tým</th><th>Soupeř</th><th>Kde</th><th>Soutěž</th></tr>
+        </thead>
+        <tbody>
+            @foreach (Match match in upcoming)
+            {
+                <tr>
+                    <td>@match.MatchDate.ToString("d. M. yyyy HH:mm")</td>
+                    <td>@match.Team?.Name</td>
+                    <td>@match.Opponent</td>
+                    <td>@(match.IsHomeMatch ? "Doma" : "Venku")</td>
+                    <td>@match.Competition</td>
+                </tr>
+            }
+            @if (upcoming.Count == 0)
+            {
+                <tr><td colspan="5" class="text-muted">Žádný naplánovaný zápas.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h2 class="h5">Výsledky</h2>
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr><th>Datum</th><th>Tým</th><th>Soupeř</th><th>Skóre</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (Match match in played)
+            {
+                string badge = match.GoalsFor > match.GoalsAgainst ? "bg-success" : match.GoalsFor < match.GoalsAgainst ? "bg-danger" : "bg-secondary";
+                <tr>
+                    <td>@match.MatchDate.ToString("d. M. yyyy")</td>
+                    <td>@match.Team?.Name</td>
+                    <td>@match.Opponent (@(match.IsHomeMatch ? "doma" : "venku"))</td>
+                    <td><span class="badge @badge">@match.GoalsFor:@match.GoalsAgainst</span></td>
+                    <td class="text-end"><a asp-action="Detail" asp-route-id="@match.Id" class="btn btn-sm btn-outline-primary">Detail</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

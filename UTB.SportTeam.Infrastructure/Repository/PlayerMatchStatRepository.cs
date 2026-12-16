@@ -19,6 +19,11 @@ namespace UTB.SportTeam.Infrastructure.Repository
                         .ToList();
         }
 
+        public IList<PlayerMatchStat> GetAllWithPlayer()
+        {
+            return dbSet.Include(s => s.Player).ToList();
+        }
+
         public IList<PlayerMatchStat> GetForPlayer(int playerId)
         {
             return dbSet.Include(s => s.Match)
